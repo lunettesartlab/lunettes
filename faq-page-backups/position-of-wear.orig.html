@@ -1,0 +1,306 @@
+<style>
+.shopify-section--main-page:has(.lal-page) .container{--container-max-width:680px;max-width:680px}
+.shopify-section--main-page:has(.lal-page) .section-stack{gap:28px}
+.shopify-section--main-page:has(.lal-page) .section-header{max-width:680px;margin-inline:auto}
+.shopify-section--main-page:has(.lal-page) .section-header h1{font-family:var(--heading-font-family,"Playfair Display",Georgia,serif);font-size:clamp(28px,4.2vw,33.25px);font-weight:400;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:#303030;text-wrap:balance}
+.lal-page{--ink:#1c3752;--muted:#52616c;--paper:#f7f4ee;--line:#e5ddcf;--accent:#d2b876;--button:#f2d984;color:var(--ink);font-family:var(--text-font-family,"Lato",Arial,sans-serif);font-size:16px;line-height:1.65;max-width:680px;width:100%;margin-inline:auto;overflow-wrap:break-word}
+.lal-page,.lal-page *{box-sizing:border-box}
+.lal-page :is(section,article,aside,header,footer,nav,div,figure,figcaption,h2,h3,h4,p,ul,ol,li,dl,dt,dd,details,summary,img,a,span){margin:0!important}
+.lal-page :is(h2,h3,h4){font-family:var(--heading-font-family,"Playfair Display",Georgia,serif);font-weight:400;line-height:1.3;letter-spacing:.045em;text-transform:uppercase;color:var(--ink);text-wrap:balance}
+.lal-page h2{font-size:clamp(28px,4vw,32px)}
+.lal-page h3{font-size:20px}
+.lal-page p{max-width:72ch}
+.lal-page a{color:inherit;text-underline-offset:4px;background:none!important}
+.lal-page a:not(.lal-btn){text-decoration:underline}
+.lal-page a:focus-visible,.lal-page summary:focus-visible{outline:3px solid #9b742b;outline-offset:5px;border-radius:2px}
+.lal-page .lal-stack{display:flex;flex-direction:column;gap:18px;min-width:0}
+.lal-page .lal-section{padding-block:36px;border-bottom:1px solid var(--line)}
+.lal-page .lal-hero{display:flex;flex-direction:column;gap:26px;align-items:stretch;padding-block:0 36px;border-bottom:1px solid var(--line)}
+.lal-page .lal-hero-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.lal-page .lal-hero-copy .lal-lead{font-size:17px;line-height:1.8}
+.lal-page .lal-local{font-size:11px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.lal-page .lal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.lal-page .lal-btn{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:10px 17px;background:var(--button)!important;border:1px solid var(--button);color:#241f15;font-size:14px;font-family:var(--text-font-family,"Lato",Arial,sans-serif);font-weight:700;line-height:1.5;letter-spacing:.04em;text-decoration:none!important;border-radius:8px;white-space:normal;text-align:center;max-width:100%}
+.lal-page .lal-btn:hover{background:#e8cb72!important;border-color:#e8cb72;color:var(--ink)}
+.lal-page .lal-quiet-link{display:inline-block;min-height:44px;padding-block:10px;font-size:14px;line-height:1.65}
+.lal-page .lal-figure{display:flex;flex-direction:column;gap:9px;min-width:0;width:100%}
+.lal-page .lal-image{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:1.55;object-fit:cover;background:var(--paper);border-radius:4px}
+.lal-page .lal-hero .lal-figure .lal-image{aspect-ratio:1.55;min-height:0;max-height:none;border-radius:4px}
+.lal-page .lal-figure.lal-portrait .lal-image{aspect-ratio:4/5;max-height:560px}
+.lal-page .lal-figure.lal-contain .lal-image{object-fit:contain}
+.lal-page .lal-figure.lal-wide .lal-image{aspect-ratio:1.55;max-height:450px}
+.lal-page figcaption{font-size:12px;line-height:1.5;color:var(--muted);font-style:normal}
+.lal-page .lal-intro{max-width:680px;font-size:17px;line-height:1.8;padding-bottom:28px}
+.lal-page .lal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:20px;align-items:stretch}
+.lal-page .lal-grid.lal-three{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lal-page .lal-grid>.lal-highlight h2,.lal-page .lal-grid>.lal-stack h2{font-size:24px}
+.lal-page .lal-card{display:flex;flex-direction:column;gap:15px;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:8px;min-width:0;height:100%}
+.lal-page .lal-card h3{font-size:17px;min-height:2.6em;line-height:1.3;letter-spacing:.06em}
+.lal-page .lal-card p{font-size:16px}
+.lal-page .lal-card .lal-quiet-link{margin-top:auto!important;align-self:flex-start}
+.lal-page .lal-equipment{display:flex;flex-direction:column;gap:18px;padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:8px;min-width:0;height:100%}
+.lal-page .lal-equipment .lal-image{aspect-ratio:3/2;object-fit:contain;background:var(--paper)}
+.lal-page .lal-equipment h3{font-size:20px;min-height:2.6em}
+.lal-page .lal-equipment .lal-quiet-link{margin-top:auto!important;align-self:flex-start}
+.lal-page .lal-note{font-size:14px;line-height:1.75;padding:16px 19px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px}
+.lal-page .lal-note strong{font-weight:700}
+.lal-page .lal-editorial{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.lal-page .lal-editorial .lal-stack{max-width:72ch}
+.lal-page .lal-highlight{padding:28px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;background:var(--paper)}
+.lal-page .lal-highlight p{font-size:16px;line-height:1.8}
+.lal-page .lal-highlight.lal-rose{background:#f8f0ec;border-left-color:#c7948e}
+.lal-page .lal-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lal-page .lal-fact{display:flex;flex-direction:column;gap:7px}
+.lal-page .lal-fact dt{font-size:13px;line-height:1.5;font-weight:700;color:var(--muted)}
+.lal-page .lal-fact dd{font-size:17px;line-height:1.6}
+.lal-page .lal-definition{display:grid;grid-template-columns:155px minmax(0,1fr);gap:22px;padding-block:23px;border-bottom:1px solid var(--line)}
+.lal-page .lal-definition dt{font-size:22px;line-height:1.35;letter-spacing:.035em;text-transform:uppercase;font-family:var(--heading-font-family,"Playfair Display",Georgia,serif)}
+.lal-page .lal-definition dd{font-size:16px;line-height:1.8}
+.lal-page .lal-topics{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.lal-page .lal-topics li{padding-top:20px;border-top:2px solid var(--accent);display:flex;flex-direction:column;gap:12px}
+.lal-page .lal-topics h3{font-size:18px;min-height:2.6em}
+.lal-page .lal-small{font-size:14px;line-height:1.7;color:var(--muted)}
+.lal-page .lal-ref{font-size:11px;line-height:1;vertical-align:super;margin-left:4px!important;display:inline!important;padding:4px;text-decoration:none!important;color:#586b79}
+.lal-page .lal-faq-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.lal-page .lal-faq-intro{display:flex;flex-direction:column;gap:14px}
+.lal-page .lal-faq-list{border-top:1px solid var(--line)}
+.lal-page .lal-faq-list details{border-bottom:1px solid var(--line)}
+.lal-page summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:11px 4px;font-family:var(--text-font-family,"Lato",Arial,sans-serif);font-size:16px;font-weight:600;line-height:1.65;color:var(--ink)}
+.lal-page summary::-webkit-details-marker{display:none}
+.lal-page summary .lal-plus{font-size:23px;font-weight:400;line-height:1.1;flex:0 0 16px;text-align:center}
+.lal-page details[open]>summary .lal-plus{transform:rotate(45deg)}
+.lal-page .lal-answer{padding:0 4px 20px;font-size:16px;line-height:1.75}
+.lal-page .lal-related{display:flex;flex-direction:column;gap:19px}
+.lal-page .lal-related-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.lal-page .lal-related-links a{min-height:52px;border-bottom:1px solid var(--line);padding:13px 0;font-size:15px;line-height:1.6;text-decoration:none!important;display:flex;justify-content:space-between;gap:14px}
+.lal-page .lal-related-links a:hover{text-decoration:underline!important}
+.lal-page .lal-visit{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;background:var(--ink);color:white;padding:30px;border-radius:8px}
+.lal-page .lal-visit h2{color:#fff;font-size:28px}
+.lal-page .lal-visit p{font-size:16px;max-width:62ch}
+.lal-page .lal-visit .lal-btn{background:#f2d984!important;border-color:#f2d984;color:#1c3752}
+.lal-page .lal-visit .lal-small{color:#e2e7eb;font-size:13px}
+.lal-page .lal-sources{padding-top:24px;color:var(--muted)}
+.lal-page .lal-sources summary{font-size:14px;padding:12px 0;font-weight:400;justify-content:flex-start}
+.lal-page .lal-sources ol{padding-left:22px;font-size:13px;line-height:1.75;display:grid;gap:10px;overflow-wrap:anywhere}
+.lal-page .lal-sources .lal-small{font-size:12px;padding-top:16px}
+.lal-page.lal-blush{--accent:#c9988d}
+.lal-page.lal-fl41{--accent:#c9989d}
+.lal-page.lal-myopia{--accent:#9faa88}
+.lal-page.lal-contact{--accent:#c6a38a}
+.lal-page.lal-dry{--accent:#b69771}
+.lal-page h4{font-size:20px}
+.lal-page .lal-hero>.lal-figure{order:-1}
+.lal-page.lal-ccp .lal-hero .lal-image{object-fit:contain;background:var(--paper)}
+.lal-page.lal-blush .lal-hero .lal-image{aspect-ratio:1.55;object-fit:cover}
+.lal-page .lal-visit .lal-btn:hover{background:#e8cb72!important;border-color:#e8cb72}
+@media(max-width:760px){
+ .shopify-section--main-page:has(.lal-page) .section-stack{gap:24px}
+ .lal-page{font-size:16px}
+ .lal-page .lal-hero{gap:23px;padding-bottom:30px}
+ .lal-page .lal-hero-copy .lal-lead{font-size:17px}
+ .lal-page .lal-section{padding-block:32px}
+ .lal-page .lal-faq-layout{gap:22px}
+ .lal-page .lal-visit{padding:26px;gap:22px}
+}
+@media(max-width:580px){
+ .shopify-section--main-page:has(.lal-page) .container{width:calc(100% - 36px);max-width:680px;margin-inline:18px;padding-inline:0}
+ .shopify-section--main-page:has(.lal-page) .section-header h1{font-size:28px;letter-spacing:.035em}
+ .lal-page :is(h2,h3,h4){letter-spacing:.035em}
+ .lal-page h2{font-size:27px}
+ .lal-page .lal-hero-copy{gap:16px}
+ .lal-page .lal-hero .lal-figure .lal-image{aspect-ratio:1.55}
+ .lal-page .lal-figure.lal-portrait .lal-image{aspect-ratio:4/5;max-height:480px}
+ .lal-page .lal-grid,.lal-page .lal-grid.lal-three{grid-template-columns:1fr;grid-auto-rows:auto;gap:18px}
+ .lal-page .lal-grid>.lal-highlight h2,.lal-page .lal-grid>.lal-stack h2{font-size:26px}
+ .lal-page .lal-card,.lal-page .lal-equipment{padding:18px}
+ .lal-page .lal-card h3,.lal-page .lal-equipment h3,.lal-page .lal-topics h3{min-height:0}
+ .lal-page .lal-card h3{font-size:17px}
+ .lal-page .lal-equipment h3{font-size:20px}
+ .lal-page .lal-intro{font-size:17px;padding-bottom:24px}
+ .lal-page .lal-highlight{padding:22px}
+ .lal-page .lal-facts{gap:18px;grid-template-columns:1fr}
+ .lal-page .lal-fact{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:baseline;gap:14px}
+ .lal-page .lal-definition{grid-template-columns:1fr;gap:9px;padding-block:20px}
+ .lal-page .lal-topics{grid-template-columns:1fr;gap:23px}
+ .lal-page .lal-related-links{grid-template-columns:1fr}
+ .lal-page .lal-visit{padding:25px 22px}
+ .lal-page .lal-visit .lal-actions{align-items:flex-start}
+ .lal-page .lal-visit h2{font-size:27px}
+ .lal-page summary{font-size:16px;padding:11px 4px}
+ .lal-page .lal-answer{padding-right:0}
+ .lal-page .lal-equipment .lal-image{aspect-ratio:3/2}
+ .lal-page .lal-figure.lal-wide .lal-image{aspect-ratio:1.55}
+ .lal-page .lal-btn{padding-inline:18px}
+}
+
+.lal-page.lal-position-of-wear .fo-stage{display:flex;flex-direction:column;gap:24px}
+.lal-page.lal-position-of-wear .fo-stage-heading{display:grid;grid-template-columns:42px minmax(0,1fr);gap:16px;align-items:baseline}
+.lal-page.lal-position-of-wear .fo-number{font-family:var(--heading-font-family,"Playfair Display",Georgia,serif);font-size:28px;line-height:1.3;color:#96702c;letter-spacing:.025em}
+.lal-page.lal-position-of-wear .fo-stage h2{font-size:clamp(26px,4vw,30px)}
+.lal-page.lal-position-of-wear .lal-hero .fo-hero .lal-image{aspect-ratio:1432/948;object-fit:contain;height:auto;max-height:none}
+.lal-page.lal-position-of-wear .fo-measurement-photo{align-items:center}
+.lal-page.lal-position-of-wear .fo-measurement-photo .lal-image{width:min(100%,330px);aspect-ratio:683/1139;object-fit:contain;height:auto;max-height:none}
+.lal-page.lal-position-of-wear .fo-measurement-photo figcaption{width:100%}
+.lal-page.lal-position-of-wear .fo-measurements{display:grid;border-top:1px solid var(--line)}
+.lal-page.lal-position-of-wear .fo-measurements>div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;padding-block:14px;border-bottom:1px solid var(--line)}
+.lal-page.lal-position-of-wear .fo-measurements dt{font-size:14px;line-height:1.6;font-weight:700}
+.lal-page.lal-position-of-wear .fo-measurements dd{font-size:14px;line-height:1.7}
+.lal-page.lal-position-of-wear .fo-scan-card{gap:14px}
+.lal-page.lal-position-of-wear .fo-scan-card h3{font-size:17px;min-height:2.6em}
+.lal-page.lal-position-of-wear .fo-scan-card p{font-size:15px;line-height:1.75}
+.lal-page.lal-position-of-wear .fo-scan-card .lal-quiet-link{margin-top:auto!important}
+.lal-page.lal-position-of-wear .fo-scope{font-size:14px;line-height:1.75;color:var(--muted)}
+.lal-page.lal-position-of-wear .fo-stage-note{padding-top:6px}
+.lal-page.lal-position-of-wear .fo-visit-context{grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:26px;align-items:start}
+.lal-page.lal-position-of-wear .fo-station{max-width:220px;width:100%}
+.lal-page.lal-position-of-wear .fo-station .lal-image{aspect-ratio:3/4;object-fit:contain;height:auto;max-height:none}
+.lal-page.lal-position-of-wear .fo-visit-context figcaption{color:#e2e7eb;font-size:11px;line-height:1.6}
+.lal-page.lal-position-of-wear .fo-visit-context .lal-ref{color:#e2e7eb}
+.lal-page.lal-position-of-wear .fo-visit-context h2{font-size:25px}
+.lal-page.lal-position-of-wear :is(#position-of-wear-questions,.fo-stage){scroll-margin-top:110px}
+.lal-page.lal-position-of-wear .fo-bridge{display:flex;flex-direction:column;gap:6px}
+.lal-page.lal-position-of-wear .fo-bridge .lal-quiet-link{align-self:flex-start}
+@media(max-width:580px){
+ .lal-page.lal-position-of-wear .fo-stage{gap:21px}
+ .lal-page.lal-position-of-wear .fo-stage-heading{grid-template-columns:32px minmax(0,1fr);gap:12px}
+ .lal-page.lal-position-of-wear .fo-number{font-size:24px}
+ .lal-page.lal-position-of-wear .fo-stage h2{font-size:25px;letter-spacing:.025em}
+ .lal-page.lal-position-of-wear .fo-measurements>div{grid-template-columns:1fr;gap:4px;padding-block:13px}
+ .lal-page.lal-position-of-wear .fo-scan-card h3{min-height:0}
+ .lal-page.lal-position-of-wear .fo-visit-context{grid-template-columns:1fr;gap:23px}
+ .lal-page.lal-position-of-wear .fo-station{order:2;justify-self:center}
+}
+</style>
+<article class="lal-page lal-position-of-wear"><section class="lal-hero" aria-labelledby="position-of-wear-intro-heading"><figure class="lal-figure fo-hero"><img class="lal-image" src="https://cdn.shopify.com/s/files/1/0568/4638/5303/files/lal-position-of-wear-pantoscopic-tilt-measurement.png?v=1796044126&amp;width=1432" srcset="https://cdn.shopify.com/s/files/1/0568/4638/5303/files/lal-position-of-wear-pantoscopic-tilt-measurement.png?v=1796044126&amp;width=360 360w, https://cdn.shopify.com/s/files/1/0568/4638/5303/files/lal-position-of-wear-pantoscopic-tilt-measurement.png?v=1796044126&amp;width=480 480w, https://cdn.shopify.com/s/files/1/0568/4638/5303/files/lal-position-of-wear-pantoscopic-tilt-measurement.png?v=1796044126&amp;width=680 680w, https://cdn.shopify.com/s/files/1/0568/4638/5303/files/lal-position-of-wear-pantoscopic-tilt-measurement.png?v=1796044126&amp;width=960 960w, https://cdn.shopify.com/s/files/1/0568/4638/5303/files/lal-position-of-wear-pantoscopic-tilt-measurement.png?v=1796044126&amp;width=1200 1200w, https://cdn.shopify.com/s/files/1/0568/4638/5303/files/lal-position-of-wear-pantoscopic-tilt-measurement.png?v=1796044126&amp;width=1432 1432w" sizes="(max-width: 580px) calc(100vw - 36px), (max-width: 728px) calc(100vw - 48px), 680px" width="1432" height="948" alt="An angle gauge held against the front of a wearer’s spectacle frame to measure pantoscopic tilt." style="aspect-ratio:1432/948;object-fit:contain" loading="eager" decoding="async" fetchpriority="high"><figcaption><strong>Pantoscopic tilt.</strong> Measuring the angle of the frame in its wearing position. Educational image: <a href="https://www.abdo.org.uk/wp-content/uploads/2023/03/CPD-C-104875-with-REFS.pdf" target="_blank" rel="noopener noreferrer">ABDO, Dispensing Optics, April 2023</a>.</figcaption></figure><div class="lal-hero-copy">
+<p class="lal-local">Lens fitting and measurements · Surry Hills</p>
+<h2 id="position-of-wear-intro-heading">Measurements in the fitted frame</h2>
+<p class="lal-lead">We adjust your chosen frame into its intended, stable wearing position before taking measurements for your lenses. Position of wear describes the lenses’ distance, tilt and wrap in relation to your eyes. We use the measurements required for the chosen lens design, then check the completed glasses on you at collection.<a class="lal-ref" href="https://www.rodenstock.com/fallback/dam/jcr%3A0c9cda81-d231-4413-93b4-eba96e371b33/tips_and_technology_2022_en.pdf" aria-label="Source 1: Rodenstock: Tips &amp; Technology (02/2026)">[1]</a><a class="lal-ref" href="https://lunettesartlab.com/pages/fitting-philosophy" aria-label="Source 2: LUNETTES ART LAB: Fitting Philosophy">[2]</a></p>
+<div class="fo-bridge">
+<p class="lal-small">Our Fitting Philosophy explains how we adjust the frame’s support and balance.</p>
+<a class="lal-quiet-link" href="/pages/fitting-philosophy">Read our fitting philosophy</a>
+</div>
+</div></section>
+<section id="fit-before-measuring" class="lal-section fo-stage" aria-labelledby="fit-before-measuring-heading"><div class="fo-stage-heading">
+<span class="fo-number" aria-hidden="true">01</span><h2 id="fit-before-measuring-heading">Fit the frame before measuring</h2>
+</div>
+<div class="lal-stack">
+<p>We start with the chosen frame on your face. We check its alignment, the support at the bridge or nose pads, the spread of the sides and the contact behind each ear. We make small adjustments where the frame’s construction allows, then ask you to put it on again. The two sides may need different treatment.<a class="lal-ref" href="https://lunettesartlab.com/pages/fitting-philosophy" aria-label="Source 2: LUNETTES ART LAB: Fitting Philosophy">[2]</a></p>
+<p>A frame that is slipping, twisted or sitting temporarily high gives us a different starting position from the one you will wear. Preparing the fit first lets us record frame-dependent measurements in a settled position, with your usual head posture.<a class="lal-ref" href="https://www.zeiss.com/vision-care/us/eye-health-and-care/understanding-vision/whats-the-difference-between-individualized-eyeglass-lenses-and-off-the-shelf-lenses.html" aria-label="Source 3: ZEISS: Individualised spectacle lenses and fitting measurements">[3]</a></p>
+</div>
+<figure class="lal-figure fo-measurement-photo"><img class="lal-image" src="https://cdn.shopify.com/s/files/1/0568/4638/5303/files/lal-position-of-wear-vertex-distance-measurement.jpg?v=1796044134&amp;width=683" srcset="https://cdn.shopify.com/s/files/1/0568/4638/5303/files/lal-position-of-wear-vertex-distance-measurement.jpg?v=1796044134&amp;width=330 330w, https://cdn.shopify.com/s/files/1/0568/4638/5303/files/lal-position-of-wear-vertex-distance-measurement.jpg?v=1796044134&amp;width=660 660w, https://cdn.shopify.com/s/files/1/0568/4638/5303/files/lal-position-of-wear-vertex-distance-measurement.jpg?v=1796044134&amp;width=683 683w" sizes="(max-width: 365px) calc(100vw - 36px), 330px" width="683" height="1139" alt="Side view of an optical ruler measuring the distance between a spectacle lens and the wearer’s eye." style="aspect-ratio:683/1139;object-fit:contain" loading="lazy" decoding="async"><figcaption><strong>Back vertex distance.</strong> Measuring the gap between the back of the lens and the eye with an optical ruler. Educational image: <a href="https://www.aop.org.uk/-/media/files/education-and-events/webinars/dispensing-progressive-powered-lenses-presentation-slides-290621.pdf?rev=9ce263e727c746d3bcd2922d0816fe7e" target="_blank" rel="noopener noreferrer">Association of Optometrists</a>.</figcaption></figure></section>
+<section id="measure-position-of-wear" class="lal-section fo-stage" aria-labelledby="measure-position-of-wear-heading"><div class="fo-stage-heading">
+<span class="fo-number" aria-hidden="true">02</span><h2 id="measure-position-of-wear-heading">Measure the wearing position</h2>
+</div>
+<div class="lal-stack"><p>Three measurements describe the relationship between the lenses and your eyes. They are considered alongside the frame, prescription and intended lens design.<a class="lal-ref" href="https://www.rodenstock.com/fallback/dam/jcr%3A2316944c-682b-40a9-a059-7c21599f7236/instructions_for_use_rodenstock_progressive_lenses.pdf" aria-label="Source 4: Rodenstock: Instructions for use: Progressive lenses">[4]</a></p></div>
+<div class="lal-stack">
+<h3>Why the position matters</h3>
+<p>The same lens can sit closer to the eye, lean forward or wrap further around the face in different frames. Those changes affect the way light passes through the lens. Centration also determines where your gaze passes through it.<a class="lal-ref" href="https://www.hoyavision.com/contentassets/51f88d0e1f784ea5b7d568eb8907e963/hoya-mysv-white-paper_wm_fnl_8nov22.pdf/" aria-label="Source 5: HOYA: Position of wear in single-vision lenses (MySV technical paper)">[5]</a></p>
+<p>With progressive lenses, that helps place the distance, intermediate and near areas in the intended relationship to your eyes. For designs that support individual wearing parameters, the manufacturer can account for those measurements in the lens calculation.<a class="lal-ref" href="https://www.rodenstock.com/fallback/dam/jcr%3A2316944c-682b-40a9-a059-7c21599f7236/instructions_for_use_rodenstock_progressive_lenses.pdf" aria-label="Source 4: Rodenstock: Instructions for use: Progressive lenses">[4]</a></p>
+</div>
+<dl class="fo-measurements" aria-label="Position of wear measurements">
+<div>
+<dt>Back vertex distance</dt>
+<dd>The gap from the back surface of the lens to the front of the cornea. A change in this distance can alter the effective lens power, especially with stronger prescriptions.<a class="lal-ref" href="https://www.abdo.org.uk/wp-content/uploads/2021/02/CET228.pdf" aria-label="Source 6: ABDO: Digital centration">[6]</a>
+</dd>
+</div>
+<div>
+<dt>Pantoscopic tilt</dt>
+<dd>The tilt of the lens plane relative to your usual forward gaze while you wear the frame. Your natural head posture is part of the measurement.<a class="lal-ref" href="https://www.abdo.org.uk/wp-content/uploads/2024/06/DO-July-_-August-2024-CPD-with-References.pdf" aria-label="Source 7: ABDO: A review of spectacle lens dispensing measurements">[7]</a>
+</dd>
+</div>
+<div>
+<dt>Face-form or wrap angle</dt>
+<dd>The horizontal angle of the lens planes as the front of the frame curves around the face.<a class="lal-ref" href="https://www.abdo.org.uk/wp-content/uploads/2021/02/CET228.pdf" aria-label="Source 6: ABDO: Digital centration">[6]</a>
+</dd>
+</div>
+</dl>
+<div class="lal-stack"><p>PD and fitting heights are separate centration measurements. PD helps position the lenses horizontally; fitting heights establish the relevant vertical reference in the chosen frame. Vertex distance and wearing angles describe the lenses’ position and orientation. We follow the measurement and centration instructions for the particular lens.<a class="lal-ref" href="https://www.abdo.org.uk/wp-content/uploads/2024/06/DO-July-_-August-2024-CPD-with-References.pdf" aria-label="Source 7: ABDO: A review of spectacle lens dispensing measurements">[7]</a></p></div>
+<div class="lal-stack">
+<h3>Tools used in optical dispensing</h3>
+<p>Frame preparation, measurement and lens verification are different jobs. In optical dispensing, the instruments serve these purposes:</p>
+</div>
+<dl class="fo-measurements" aria-label="General optical dispensing tool roles">
+<div>
+<dt>Preparing the frame</dt>
+<dd>Adjustment tools alter the frame’s alignment and contact points. At LUNETTES ART LAB, we make controlled changes and recheck the frame on your face.<a class="lal-ref" href="https://lunettesartlab.com/pages/fitting-philosophy" aria-label="Source 2: LUNETTES ART LAB: Fitting Philosophy">[2]</a>
+</dd>
+</div>
+<div>
+<dt>Recording measurements</dt>
+<dd>A PD ruler or pupilometer measures pupil spacing. Vertex gauges or callipers measure lens-to-eye distance; angle gauges assess tilt and wrap. Digital centration systems can also use front and side photographs. The frame still needs to be fitted before its position is recorded.<a class="lal-ref" href="https://www.abdo.org.uk/wp-content/uploads/2021/02/CET228.pdf" aria-label="Source 6: ABDO: Digital centration">[6]</a><a class="lal-ref" href="https://www.zeiss.com/vision-care/us/eye-health-and-care/understanding-vision/whats-the-difference-between-individualized-eyeglass-lenses-and-off-the-shelf-lenses.html" aria-label="Source 3: ZEISS: Individualised spectacle lenses and fitting measurements">[3]</a><a class="lal-ref" href="https://www.rodenstock.com/fallback/dam/jcr%3A0c9cda81-d231-4413-93b4-eba96e371b33/tips_and_technology_2022_en.pdf" aria-label="Source 1: Rodenstock: Tips &amp; Technology (02/2026)">[1]</a>
+</dd>
+</div>
+<div>
+<dt>Checking the finished lenses</dt>
+<dd>A focimeter, also called a lensmeter, checks lens power against the manufacturer’s verification or reference values for the chosen lens, where appropriate. Frame position is checked separately on your face.<a class="lal-ref" href="https://www.rodenstock.com/fallback/dam/jcr%3A0c9cda81-d231-4413-93b4-eba96e371b33/tips_and_technology_2022_en.pdf" aria-label="Source 1: Rodenstock: Tips &amp; Technology (02/2026)">[1]</a>
+</dd>
+</div>
+</dl></section>
+<section id="measurements-to-lens-order" class="lal-section fo-stage" aria-labelledby="measurements-to-lens-order-heading"><div class="fo-stage-heading">
+<span class="fo-number" aria-hidden="true">03</span><h2 id="measurements-to-lens-order-heading">Use the measurements for the lens order</h2>
+</div>
+<div class="lal-stack"><p>The chosen lens design determines which measurements can be supplied and how they are used. Some designs accept individual wearing parameters; others are calculated around specified assumptions. We follow the manufacturer’s requirements for that design, including its centration and verification instructions.<a class="lal-ref" href="https://www.rodenstock.com/fallback/dam/jcr%3A2316944c-682b-40a9-a059-7c21599f7236/instructions_for_use_rodenstock_progressive_lenses.pdf" aria-label="Source 4: Rodenstock: Instructions for use: Progressive lenses">[4]</a></p></div>
+<div class="lal-grid fo-scan-cards">
+<article class="lal-card fo-scan-card"><h3>Rodenstock DNEye</h3>
+<p>DNEye measures optical characteristics of the eyes for compatible Rodenstock biometric lenses. Frame-dependent measurements are taken separately, with the chosen frame fitted in place.<a class="lal-ref" href="https://www.rodenstock.us/ecp/dneye-scanner" aria-label="Source 8: Rodenstock: DNEye Scanner 2/2+">[8]</a><a class="lal-ref" href="https://www.rodenstock.com/technology" aria-label="Source 9: Rodenstock: Technology : Customised lenses">[9]</a></p>
+<a class="lal-quiet-link" href="/pages/biometric-scan">Explore the biometric scan</a></article><article class="lal-card fo-scan-card"><h3>STEPPER OPTI AI</h3>
+<p>OPTI AI assesses visual behaviour for compatible STEPPER lens designs. Its information can inform lens design, while the frame’s position and centration still need separate attention.<a class="lal-ref" href="https://steppervisioncare.com/lenses/stepper-opti-ai-series/" aria-label="Source 10: STEPPER Visioncare: STEPPER OPTI AI Series">[10]</a></p>
+<a class="lal-quiet-link" href="/pages/behavioural-scan">Explore the behavioural scan</a></article>
+</div>
+<div class="lal-stack">
+<p class="fo-scope">Both assessments can form part of a consultation. The selected compatible lens determines which information can be used. We keep each manufacturer’s data within the lens designs that support it. These measurements do not replace refraction or an assessment of eye health.<a class="lal-ref" href="https://www.rodenstock.us/ecp/dneye-scanner" aria-label="Source 8: Rodenstock: DNEye Scanner 2/2+">[8]</a><a class="lal-ref" href="https://steppervisioncare.com/lenses/stepper-opti-ai-series/" aria-label="Source 10: STEPPER Visioncare: STEPPER OPTI AI Series">[10]</a><a class="lal-ref" href="https://lunettesartlab.com/pages/eye-exam" aria-label="Source 11: LUNETTES ART LAB: Eye Exam">[11]</a></p>
+<a class="lal-quiet-link" href="/pages/personalised-vision-scan">Compare personalised vision scans</a>
+</div></section>
+<section id="final-fitting-and-verification" class="lal-section fo-stage" aria-labelledby="final-fitting-and-verification-heading"><div class="fo-stage-heading">
+<span class="fo-number" aria-hidden="true">04</span><h2 id="final-fitting-and-verification-heading">Recheck the finished glasses</h2>
+</div>
+<div class="lal-stack">
+<p>At collection, we return to the fit with the finished lenses in place. We check the frame against the wearing position specified for the lenses, including its contact at the nose and behind the ears. We then fine-tune the support where needed and recheck the fit and how you see through the glasses.<a class="lal-ref" href="https://lunettesartlab.com/pages/fitting-philosophy" aria-label="Source 2: LUNETTES ART LAB: Fitting Philosophy">[2]</a><a class="lal-ref" href="https://www.college-optometrists.org/clinical-guidance/guidance/knowledge,-skills-and-performance/sale-and-supply-of-spectacles" aria-label="Source 12: College of Optometrists: Sale and supply of spectacles">[12]</a><a class="lal-ref" href="https://www.rodenstock-pro.com/dam/jcr%3A00f90f2b-19ff-445e-ab94-20387fcd81f0/instructions_for_use_rodenstock_single_vision.pdf" aria-label="Source 13: Rodenstock: Instructions for use: Single vision lenses">[13]</a></p>
+<p>If something still feels wrong, we work through whether the issue involves frame position, the lenses or the prescription. An adjustment is not a substitute for a lens or prescription review when one is needed.<a class="lal-ref" href="https://lunettesartlab.com/pages/fitting-philosophy" aria-label="Source 2: LUNETTES ART LAB: Fitting Philosophy">[2]</a></p>
+</div>
+<div class="lal-stack fo-stage-note">
+<h3>Our approach at LUNETTES ART LAB</h3>
+<p>We fit before measuring and again at collection. We listen to where your glasses move or press, compare the fit on each side, and make small changes with repeated checks. Our Surry Hills fitting station brings that hands-on work into the lens consultation.<a class="lal-ref" href="https://lunettesartlab.com/pages/fitting-philosophy" aria-label="Source 2: LUNETTES ART LAB: Fitting Philosophy">[2]</a></p>
+</div></section>
+<section id="position-of-wear-questions" class="lal-section lal-faq-layout" aria-labelledby="position-of-wear-questions-heading"><div class="lal-faq-intro"><h2 id="position-of-wear-questions-heading">Questions about position of wear</h2></div>
+<div class="lal-faq-list">
+<details><summary>What does position of wear mean?<span class="lal-plus" aria-hidden="true">+</span></summary><div class="lal-answer"><p>It means the relationship between the lenses and your eyes when the glasses are worn. The main values are back vertex distance, pantoscopic tilt and face-form angle. They describe distance and orientation, while PD and fitting heights describe centration.<a class="lal-ref" href="https://www.abdo.org.uk/wp-content/uploads/2021/02/CET228.pdf" aria-label="Source 6: ABDO: Digital centration">[6]</a></p></div></details><details><summary>Is my PD enough for a new pair of glasses?<span class="lal-plus" aria-hidden="true">+</span></summary><div class="lal-answer"><p>PD records horizontal spacing. Depending on the chosen frame and lens design, we also need fitting heights and wearing-position measurements. We establish the relevant measurements with the frame properly fitted.<a class="lal-ref" href="https://www.rodenstock.com/fallback/dam/jcr%3A2316944c-682b-40a9-a059-7c21599f7236/instructions_for_use_rodenstock_progressive_lenses.pdf" aria-label="Source 4: Rodenstock: Instructions for use: Progressive lenses">[4]</a></p></div></details><details><summary>Why do you adjust the frame before measuring for lenses?<span class="lal-plus" aria-hidden="true">+</span></summary><div class="lal-answer"><p>Adjusting the frame can change where the lenses sit. Measuring after that adjustment records the intended wearing position. If the fit changes substantially later, the frame position and any affected measurements need to be checked again.<a class="lal-ref" href="https://www.zeiss.com/vision-care/us/eye-health-and-care/understanding-vision/whats-the-difference-between-individualized-eyeglass-lenses-and-off-the-shelf-lenses.html" aria-label="Source 3: ZEISS: Individualised spectacle lenses and fitting measurements">[3]</a></p></div></details><details><summary>Are these measurements only for progressive lenses?<span class="lal-plus" aria-hidden="true">+</span></summary><div class="lal-answer"><p>Single-vision lenses also need appropriate fitting and centration. Additional wearing-position measurements can matter for individualised designs and stronger prescriptions. The requirements depend on the particular lens and its manufacturer’s instructions.<a class="lal-ref" href="https://www.rodenstock-pro.com/dam/jcr%3A00f90f2b-19ff-445e-ab94-20387fcd81f0/instructions_for_use_rodenstock_single_vision.pdf" aria-label="Source 13: Rodenstock: Instructions for use: Single vision lenses">[13]</a></p></div></details><details><summary>Can you reuse the measurements from my old frame?<span class="lal-plus" aria-hidden="true">+</span></summary><div class="lal-answer"><p>We need to check the new frame. Its shape, support and position may differ even if your prescription has not changed. Old measurements can provide useful context, but they do not establish the fit of a different frame.<a class="lal-ref" href="https://www.rodenstock.com/fallback/dam/jcr%3A2316944c-682b-40a9-a059-7c21599f7236/instructions_for_use_rodenstock_progressive_lenses.pdf" aria-label="Source 4: Rodenstock: Instructions for use: Progressive lenses">[4]</a></p></div></details><details><summary>Does a DNEye or behavioural scan replace these measurements?<span class="lal-plus" aria-hidden="true">+</span></summary><div class="lal-answer"><p>No. DNEye measures the eyes, and OPTI AI assesses visual behaviour. Neither establishes how your chosen frame sits on your face. Any scan information is used only within a compatible lens design and alongside the appropriate frame measurements.<a class="lal-ref" href="https://www.rodenstock.us/ecp/dneye-scanner" aria-label="Source 8: Rodenstock: DNEye Scanner 2/2+">[8]</a><a class="lal-ref" href="https://steppervisioncare.com/lenses/stepper-opti-ai-series/" aria-label="Source 10: STEPPER Visioncare: STEPPER OPTI AI Series">[10]</a></p></div></details><details><summary>Can a frame adjustment fix blurred or uncomfortable new glasses?<span class="lal-plus" aria-hidden="true">+</span></summary><div class="lal-answer"><p>It may help if frame position is part of the problem, but it cannot resolve every cause. Bring the glasses back so we can check the fit and discuss whether the lenses or prescription also need review. You do not need to force yourself to continue wearing a pair that feels wrong.<a class="lal-ref" href="https://lunettesartlab.com/pages/fitting-philosophy" aria-label="Source 2: LUNETTES ART LAB: Fitting Philosophy">[2]</a><a class="lal-ref" href="https://www.college-optometrists.org/clinical-guidance/guidance/knowledge,-skills-and-performance/sale-and-supply-of-spectacles" aria-label="Source 12: College of Optometrists: Sale and supply of spectacles">[12]</a></p></div></details><details><summary>What should I bring to a fitting and lens consultation?<span class="lal-plus" aria-hidden="true">+</span></summary><div class="lal-answer"><p>Bring your current glasses and prescription, and tell us what you use them for. If a particular task is difficult, such as reading at your desk, explain the working distance and what feels wrong. We can then discuss the appropriate fitting and lens measurements.<a class="lal-ref" href="https://www.college-optometrists.org/clinical-guidance/guidance/knowledge,-skills-and-performance/sale-and-supply-of-spectacles" aria-label="Source 12: College of Optometrists: Sale and supply of spectacles">[12]</a><a class="lal-ref" href="https://lunettesartlab.com/pages/fitting-philosophy" aria-label="Source 2: LUNETTES ART LAB: Fitting Philosophy">[2]</a></p></div></details>
+</div></section>
+<section class="lal-section" style="border-bottom:0" aria-labelledby="position-of-wear-visit-heading"><div class="lal-visit fo-visit-context">
+<figure class="lal-figure fo-station"><img class="lal-image" src="https://cdn.shopify.com/s/files/1/0568/4638/5303/files/lunettes-signature-fitting-station.jpg?v=1795916707&amp;width=440" srcset="https://cdn.shopify.com/s/files/1/0568/4638/5303/files/lunettes-signature-fitting-station.jpg?v=1795916707&amp;width=220 220w, https://cdn.shopify.com/s/files/1/0568/4638/5303/files/lunettes-signature-fitting-station.jpg?v=1795916707&amp;width=440 440w, https://cdn.shopify.com/s/files/1/0568/4638/5303/files/lunettes-signature-fitting-station.jpg?v=1795916707&amp;width=660 660w" sizes="220px" width="1536" height="2048" alt="The fitting chair, mirror and workbench at LUNETTES ART LAB in Surry Hills." style="aspect-ratio:1536/2048;object-fit:contain" loading="lazy" decoding="async"><figcaption>The Signature Fitting Station in Surry Hills.</figcaption></figure><div class="lal-stack">
+<h2 id="position-of-wear-visit-heading">Visit our Surry Hills atelier</h2>
+<p>Tell us whether you are choosing lenses for a new frame or need an existing pair checked. We will help you book the appropriate consultation.</p>
+<p class="lal-small">249 Riley Street, Surry Hills NSW 2010</p>
+<div class="lal-actions">
+<a class="lal-btn" href="https://lunettesartgroup.simplybook.net/v2/">Plan your visit</a><a class="lal-quiet-link" href="/pages/contacts-lunettesartlab">Contact the atelier</a>
+</div>
+</div>
+</div></section><section aria-labelledby="lal-aftercare" style="margin:48px auto;max-width:760px;padding:32px 28px;background:#FFFDF8;border:1px solid #E6DFD2;border-radius:6px;color:#1C3752;box-sizing:border-box">
+<p style="font-weight:700;font-size:12px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;color:#8C6D1F;margin:0 0 8px">Fitting and aftercare</p>
+<h2 id="lal-aftercare" style="margin:0 0 16px">Eyewear is something you wear</h2>
+<p style="margin:0 0 16px">The word says it: eyewear is worn on your face. Like anything you wear, it has to be fitted to your body. So we believe that when you buy eyewear, you buy more than the product. You also buy the fitting and care that come with it. It’s why the same brand bought from us is a different purchase: the frame may be identical, but the fitting service isn’t.</p>
+<p style="margin:0 0 16px">That care doesn’t end on the day you collect your glasses. Every frame and pair of sunglasses bought from Lunettes Art Lab comes with unlimited fitting and maintenance aftercare for as long as you use it, already included in the price you paid. Our fitting method was developed in our own studio, and it’s the part of your purchase you’ll use for years.</p>
+<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.55;margin:0 0 24px">
+<tbody>
+<tr><td style="padding:12px 16px 12px 0;border-bottom:1px solid #E6DFD2;font-weight:700;vertical-align:top">Bought from Lunettes Art Lab</td><td style="padding:12px 0;border-bottom:1px solid #E6DFD2;vertical-align:top">Fitting and maintenance included, as often as you need, for the life of the frame</td></tr>
+<tr><td style="padding:12px 16px 12px 0;border-bottom:1px solid #E6DFD2;font-weight:700;vertical-align:top">Bought elsewhere</td><td style="padding:12px 0;border-bottom:1px solid #E6DFD2;vertical-align:top">$20 to $40, depending on how complex and difficult the fitting is</td></tr>
+<tr><td style="padding:12px 16px 12px 0;border-bottom:1px solid #E6DFD2;font-weight:700;vertical-align:top">Rimless frames bought elsewhere</td><td style="padding:12px 0;border-bottom:1px solid #E6DFD2;vertical-align:top">$80</td></tr>
+</tbody>
+</table>
+<p style="margin:0"><a href="https://lunettesartgroup.simplybook.net/v2/book/service/4/" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;font-weight:700;font-size:14px;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;background:#1C3752;color:#FFFFFF;box-sizing:border-box">Book a fitting</a></p>
+</section>
+<footer class="lal-sources"><details><summary>Sources and further reading <span class="lal-plus" aria-hidden="true">+</span></summary><ol role="list">
+<li id="position-of-wear-source-1"><a href="https://www.rodenstock.com/fallback/dam/jcr%3A0c9cda81-d231-4413-93b4-eba96e371b33/tips_and_technology_2022_en.pdf">Rodenstock · Tips &amp; Technology (02/2026)</a></li>
+<li id="position-of-wear-source-2"><a href="https://lunettesartlab.com/pages/fitting-philosophy">LUNETTES ART LAB · Fitting Philosophy</a></li>
+<li id="position-of-wear-source-3"><a href="https://www.zeiss.com/vision-care/us/eye-health-and-care/understanding-vision/whats-the-difference-between-individualized-eyeglass-lenses-and-off-the-shelf-lenses.html">ZEISS · Individualised spectacle lenses and fitting measurements</a></li>
+<li id="position-of-wear-source-4"><a href="https://www.rodenstock.com/fallback/dam/jcr%3A2316944c-682b-40a9-a059-7c21599f7236/instructions_for_use_rodenstock_progressive_lenses.pdf">Rodenstock · Instructions for use: Progressive lenses</a></li>
+<li id="position-of-wear-source-5"><a href="https://www.hoyavision.com/contentassets/51f88d0e1f784ea5b7d568eb8907e963/hoya-mysv-white-paper_wm_fnl_8nov22.pdf/">HOYA · Position of wear in single-vision lenses (MySV technical paper)</a></li>
+<li id="position-of-wear-source-6"><a href="https://www.abdo.org.uk/wp-content/uploads/2021/02/CET228.pdf">ABDO · Digital centration</a></li>
+<li id="position-of-wear-source-7"><a href="https://www.abdo.org.uk/wp-content/uploads/2024/06/DO-July-_-August-2024-CPD-with-References.pdf">ABDO · A review of spectacle lens dispensing measurements</a></li>
+<li id="position-of-wear-source-8"><a href="https://www.rodenstock.us/ecp/dneye-scanner">Rodenstock · DNEye Scanner 2/2+</a></li>
+<li id="position-of-wear-source-9"><a href="https://www.rodenstock.com/technology">Rodenstock · Technology : Customised lenses</a></li>
+<li id="position-of-wear-source-10"><a href="https://steppervisioncare.com/lenses/stepper-opti-ai-series/">STEPPER Visioncare · STEPPER OPTI AI Series</a></li>
+<li id="position-of-wear-source-11"><a href="https://lunettesartlab.com/pages/eye-exam">LUNETTES ART LAB · Eye Exam</a></li>
+<li id="position-of-wear-source-12"><a href="https://www.college-optometrists.org/clinical-guidance/guidance/knowledge,-skills-and-performance/sale-and-supply-of-spectacles">College of Optometrists · Sale and supply of spectacles</a></li>
+<li id="position-of-wear-source-13"><a href="https://www.rodenstock-pro.com/dam/jcr%3A00f90f2b-19ff-445e-ab94-20387fcd81f0/instructions_for_use_rodenstock_single_vision.pdf">Rodenstock · Instructions for use: Single vision lenses</a></li>
+</ol></details><p class="lal-small">LUNETTES ART LAB, Surry Hills. Page updated 30 November 2026. Measurements and lens options depend on your prescription, frame and chosen lens design.</p></footer></article>
