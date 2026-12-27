@@ -10,3 +10,5 @@ The page body in Shopify admin was not changed. The live theme swaps two parts o
 
 `page-body.html` and `build.py` are the preview version used for approval.
 `page-body-backup-2026-12-27.html` is the page body as it was.
+
+Raw cotton (`lal-raw-cotton-acetate-source.png`) and raw horn (`lal-raw-buffalo-horn.png`) images in the materials guide are AI generated. Swap them for real photos when available.
