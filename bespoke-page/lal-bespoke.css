@@ -1,0 +1,51 @@
+/* Bespoke page: hero, quick answer and material guide (2026-12-27) */
+#main .lal-bsp .bsp-hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin:0}
+#main .lal-bsp .bsp-hero figure{margin:0}
+#main .lal-bsp .bsp-hero img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;margin:0}
+#main .lal-bsp .bsp-hero h2{margin:0 0 16px!important}
+#main .lal-bsp .bsp-hero p{margin:0}
+#main .lal-bsp .bsp-btns{display:grid;gap:8px;margin-top:24px}
+#main .lal-bsp .bsp-btns a{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;width:100%!important;min-height:48px;margin:0!important;padding:12px 16px!important;border:1px solid #1c3752!important;border-radius:6px!important;font:700 14px/1.2 var(--lal-text)!important;letter-spacing:.09em!important;text-transform:uppercase!important;text-align:center;text-decoration:none!important}
+#main .lal-bsp .bsp-btns .is-fill{background:#1c3752!important;color:#fff!important}
+#main .lal-bsp .bsp-btns .is-line{background:transparent!important;color:#1c3752!important}
+#main .lal-bsp .bsp-btns a:is(:hover,:focus-visible){background:#132739!important;color:#fff!important}
+#main .lal-bsp .bsp-qa{margin:32px 0 0;padding:24px 32px;background:#fff;border:1px solid var(--lal-rule);border-left:3px solid var(--lal-gold);border-radius:6px}
+#main .lal-bsp .bsp-qa h2{margin:0 0 8px!important;font:700 12px/1.4 var(--lal-text)!important;letter-spacing:.16em!important;text-transform:uppercase;color:#9b742b!important}
+#main .lal-bsp .bsp-qa h2::before{content:none!important}
+#main .lal-bsp .bsp-qa p{margin:0}
+#main .lal-bsp .bsp-mat{margin:24px 0 0;padding:32px;background:#fff;border:1px solid var(--lal-rule);border-radius:6px}
+#main .lal-bsp .bsp-pics{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 24px}
+#main .lal-bsp .bsp-pics figure{margin:0;min-width:0}
+#main .lal-bsp .bsp-pics img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0}
+#main .lal-bsp .bsp-pics figcaption{margin:8px 0 0;font:400 15px/1.55 var(--lal-text);color:var(--lal-muted)}
+#main .lal-bsp .bsp-mat h3{margin:0 0 8px!important}
+#main .lal-bsp .bsp-mat p{margin:0 0 16px}
+#main .lal-bsp .bsp-mat details{margin:0!important;padding:0!important;border:0!important;border-top:1px solid var(--lal-line)!important;border-radius:0!important}
+#main .lal-bsp .bsp-mat details:last-child{border-bottom:1px solid var(--lal-line)!important}
+#main .lal-bsp .bsp-mat summary{display:flex!important;align-items:center;min-height:48px;padding:12px 48px 12px 0!important;font-size:17px!important;line-height:1.45!important;box-sizing:border-box}
+#main .lal-bsp .bsp-mat summary:hover{background:transparent!important;text-decoration:underline;text-decoration-color:var(--lal-gold);text-decoration-thickness:2px;text-underline-offset:4px}
+#main .lal-bsp .bsp-mat details p{margin:0 0 16px;padding:0 32px 0 0;font-size:17px!important}
+#main .lal-bsp .bsp-compare{margin:32px 0 0}
+#main .lal-bsp .bsp-compare table{width:100%;table-layout:fixed;margin:0}
+#main .lal-bsp .bsp-compare :is(th,td){text-align:left;vertical-align:top;padding:12px 16px 12px 0!important;overflow-wrap:break-word}
+#main .lal-bsp .bsp-compare td{font-size:17px!important}
+#main .lal-bsp .bsp-compare :is(th,td):first-child{width:24%}
+#main .lal-bsp :is(a,summary):focus-visible{outline:2px solid var(--lal-gold);outline-offset:2px}
+@media (max-width:699px){
+#main .lal-bsp .bsp-hero{grid-template-columns:1fr;gap:24px}
+#main .lal-bsp .bsp-hero figure{order:2}
+#main .lal-bsp .bsp-qa{padding:24px 16px;margin-top:24px}
+#main .lal-bsp .bsp-mat{padding:16px 16px 24px}
+#main .lal-bsp .bsp-pics{gap:8px;margin-bottom:16px}
+#main .lal-bsp .bsp-compare :is(th,td){padding-right:8px!important}
+#main .lal-bsp .bsp-compare td{font-size:15px!important}
+}
+/* alignment fixes: these must beat the long theme selectors, hence the doubled id */
+#main#main .lal-bsp .bsp-hero h2::before{content:none!important}
+#main#main .lal-bsp .bsp-mat details>summary{padding:12px 48px 12px 0!important}
+#main#main .lal-bsp .bsp-mat details>p{margin:0!important;padding:0 32px 16px 0!important}
+#main#main .lal-bsp .bsp-compare tbody th{color:#1c3752!important;opacity:1!important}
+#main#main .lal-bsp .bsp-pics img.is-top{object-position:50% 0}
+#main#main .lal-bsp #why-bespoke>div{gap:16px!important}
+#main#main .lal-bsp #why-bespoke>div>div{padding:24px!important;background:#fff!important;border:1px solid #cdb98a!important;border-radius:6px!important}
+#main#main .lal-bsp div[style*="border:1px"]>h3:first-child{margin-top:0!important}
