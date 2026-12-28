@@ -48,6 +48,6 @@
 보는 숫자: 클릭, 워크샵 예약, 수신 거부(1% 아래 유지), 반송(2% 아래 유지). 기준값은 일반적인 권장선이다.
 
 ## 6. [확인 필요]
-- 워크샵 가격 "$330 per person, frame only, lenses are extra", 화·토 10:30am~4pm이 1월에도 맞는지 (홈페이지 at a Glance 페이지 기준)
+- 워크샵 가격 "$330 per person for your frame, plus lenses from $100", 화·토 10:30am~4pm이 1월에도 맞는지 (홈페이지 at a Glance 페이지 기준)
 - 환영 메일의 "About once a month" 약속
 - 홈페이지 가입자가 Brevo #4 명단에 자동으로 들어오는지. 확인돼야 환영 메일을 자동으로 보낼 수 있다
