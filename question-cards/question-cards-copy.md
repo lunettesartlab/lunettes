@@ -16,15 +16,24 @@
 - 갑자기 시력이 떨어졌거나, 번쩍임·떠다니는 점이 새로 생겼다고 하면 카드를 멈추고 당일 진료로 안내합니다.
 - 카드에는 이름과 연락처를 받지 않습니다.
 
+### 쓰는 순서
+1. 카운터나 대기 자리에 펜과 함께 둡니다. 처음에는 1번 카드만 써도 됩니다.
+2. "While you wait, tick anything that sounds like you."라고 하며 건넵니다.
+3. 표시한 답을 보고 위 표의 말로 이어서 묻습니다. 쓰고 온 안경을 바로 봅니다.
+4. 맞는 서비스를 하나만 권합니다.
+5. 카드를 돌려받아 답을 셉니다. 그냥 가시는 손님에게는 카드를 드립니다.
+
 ## 2. 홈페이지 슬라이드 (FIND MY SOLUTION)
 
 | 자리 | 지금 | 추천안 |
 |---|---|---|
-| 작은 글 | New glasses, better comfort or clearer vision? | Slipping, pinching, or hard to see through? |
+| 작은 글 | New glasses, better comfort or clearer vision? | Slipping, pinching or blurry? |
 | 큰 제목 | EVERY NEED HAS A PRECISE SOLUTION | WHERE DO YOUR GLASSES BOTHER YOU? |
 | 버튼 | FIND MY SOLUTION | FIND MY SOLUTION (그대로) |
 
-다른 제목 후보: WHEN DO YOU TAKE YOUR GLASSES OFF?
+B안: 작은 글 "To read? At your desk?", 큰 제목 "WHEN DO YOU TAKE YOUR GLASSES OFF?"
+
+미리보기는 `homepage-preview/`에 있습니다(지금, A안, B안 순서). 이 슬라이드는 홈페이지의 두 번째 장입니다. 스토어 테마는 바꾸지 않았습니다.
 
 ## 3. 예약 확인 메일에 넣을 글
 
