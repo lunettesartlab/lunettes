@@ -24,6 +24,16 @@
 
 미리보기는 `previews/` 폴더에 있다.
 
+### 새 컨셉 시안: "What happens in the lab?" (2026-12-29, Ricky가 홈페이지 가입칸으로 제시)
+매호 질문 하나를 작업대로 가져가 알아낸 것을 보낸다. 가입칸 그림(footer-acetate-lab)과 navy, gold를 그대로 쓴다. Brevo 초안에는 아직 넣지 않았다.
+
+| 파일 | 제목 |
+|---|---|
+| `01b-lab-concept-january-2027.html` | How does a flat sheet of acetate become a frame? |
+| `02b-welcome-lab-concept.html` | What happens in the lab? |
+
+매호 순서: 그림과 질문 → 짧은 답 → 작업 순서(What happens in the lab) → 직접 해보기나 예약 버튼 하나 → 다음 호 질문(Next in the lab)
+
 ## 3. 보내기 전에 풀 문제 (Brevo, 2026-12-28 기준)
 - **이메일 크레딧이 0이다.** 12/12 연말 보험 메일이 500통에서 멈춘 이유다. 1,964명이 받지 못했다. 현재 이용 기간은 2027-01-01에 끝난다.
 - **그 메일을 다시 켜지 않는다.** "31 Dec" 내용이라 1월에 나가면 틀린 안내가 된다.
