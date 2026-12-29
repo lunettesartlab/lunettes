@@ -1,0 +1,169 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page-flush",
+      "settings": {
+        "color_scheme": "",
+        "show_title": false,
+        "page_width": "xs"
+      }
+    },
+    "memory_wall": {
+      "type": "lal-memory-wall",
+      "blocks": {
+        "p01": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-01.webp"
+          }
+        },
+        "p02": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-02.webp"
+          }
+        },
+        "p03": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-03.webp"
+          }
+        },
+        "p04": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-04.webp"
+          }
+        },
+        "p05": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-05.webp"
+          }
+        },
+        "p06": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-06.webp"
+          }
+        },
+        "p07": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-07.webp"
+          }
+        },
+        "p08": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-08.webp"
+          }
+        },
+        "p09": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-09.webp"
+          }
+        },
+        "p10": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-10.webp"
+          }
+        },
+        "p11": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-11.webp"
+          }
+        },
+        "p12": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-12.webp"
+          }
+        },
+        "p13": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-13.webp"
+          }
+        },
+        "p14": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-14.webp"
+          }
+        },
+        "p15": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-15.webp"
+          }
+        },
+        "p16": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-16.webp"
+          }
+        },
+        "p17": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-17.webp"
+          }
+        },
+        "p18": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-18.webp"
+          }
+        },
+        "p19": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-19.webp"
+          }
+        },
+        "p20": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/lal-memory-wall-20.webp"
+          }
+        }
+      },
+      "block_order": [
+        "p01",
+        "p02",
+        "p03",
+        "p04",
+        "p05",
+        "p06",
+        "p07",
+        "p08",
+        "p09",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p14",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19",
+        "p20"
+      ],
+      "settings": {
+        "label": "From our workshop wall",
+        "heading": "The memory wall",
+        "text": "Our guests, the glasses they made, and a few corners of the studio.",
+        "per_row": 7
+      }
+    }
+  },
+  "order": [
+    "main",
+    "memory_wall"
+  ]
+}
