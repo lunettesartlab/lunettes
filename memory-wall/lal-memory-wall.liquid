@@ -102,7 +102,7 @@
 .lal-mw__string path{fill:none;stroke:#8F7A55;stroke-width:2px}
 .lal-mw__row ul{display:flex;align-items:flex-start;list-style:none;margin:0;padding:0}
 .lal-mw__row li{flex:var(--u) 1 0;display:flex;justify-content:center;margin:0;padding:0;transform:translateY(var(--y))}
-.lal-mw .lal-mw__card{display:block;flex:none;width:calc(var(--w)*var(--u)/100);max-width:none;height:auto;border-radius:0;transform-origin:50% calc(var(--w)*.2407);transform:rotate(var(--tilt));filter:drop-shadow(0 1px 1px rgba(28,55,82,.22)) drop-shadow(0 8px 10px rgba(28,55,82,.2));transition:transform .5s cubic-bezier(.16,1,.3,1),scale .5s cubic-bezier(.16,1,.3,1)}
+.lal-mw .lal-mw__card{display:block;flex:none;width:calc(var(--w)*var(--u)/100);max-width:none;height:auto;border-radius:0;transform-origin:50% calc(var(--w)*.2407);transform:rotate(var(--tilt));filter:drop-shadow(0 1px 1px rgba(28,55,82,.22)) drop-shadow(0 8px 10px rgba(28,55,82,.2));transition:transform .5s cubic-bezier(.16,1,.3,1)}
 @media(min-width:750px){
   .lal-mw{padding:96px 0}
   .lal-mw__head{padding:0 24px;margin-bottom:48px}
@@ -111,19 +111,9 @@
   .lal-mw__head p{font-size:18px}
   .lal-mw__row{--w:clamp(150px,11.6vw,176px)}
 }
-@media(hover:hover){.lal-mw__row li:hover{z-index:1}.lal-mw__row li:hover .lal-mw__card{transform:rotate(0deg);scale:1.1}}
+@media(hover:hover){.lal-mw .lal-mw__card:hover{transform:rotate(0deg) scale(1.12)}.lal-mw__row li:hover{z-index:1}}
 @media(prefers-reduced-motion:no-preference){
   .lal-mw .is-swinging .lal-mw__card{animation:lal-mw-swing 2.6s cubic-bezier(.36,0,.3,1) calc(var(--i)*70ms) both}
-  /* A light nudge around the pin on hover, ending straight. */
-  @media(hover:hover){.lal-mw__scroll:not(.is-swinging) li:hover .lal-mw__card{animation:lal-mw-nudge 1.3s ease-in-out both}}
-  @keyframes lal-mw-nudge{
-    0%{transform:rotate(var(--tilt))}
-    22%{transform:rotate(4deg)}
-    46%{transform:rotate(-3deg)}
-    68%{transform:rotate(1.6deg)}
-    86%{transform:rotate(-.6deg)}
-    100%{transform:rotate(0deg)}
-  }
   @keyframes lal-mw-swing{
     0%{transform:rotate(calc(var(--tilt) + 9deg))}
     22%{transform:rotate(calc(var(--tilt) - 6deg))}
