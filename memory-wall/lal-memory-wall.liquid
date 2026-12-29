@@ -1,0 +1,160 @@
+{%- comment -%}
+  Memory wall: workshop polaroids pegged to strings.
+  Each photo is a block, so photos can be added, swapped and reordered in the theme editor.
+{%- endcomment -%}
+{%- liquid
+  assign per_row = section.settings.per_row
+  assign total = section.blocks.size
+  assign rows = total | plus: per_row | minus: 1 | divided_by: per_row
+  assign sag = 34
+-%}
+{%- if total > 0 -%}
+<section class="lal-mw" id="lal-mw-{{ section.id }}" aria-labelledby="lal-mw-h-{{ section.id }}">
+  <div class="lal-mw__head">
+    {%- if section.settings.label != blank -%}<span class="lal-mw__label">{{ section.settings.label | escape }}</span>{%- endif -%}
+    <h2 id="lal-mw-h-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+  </div>
+  {%- for r in (1..rows) -%}
+    {%- liquid
+      assign start = r | minus: 1 | times: per_row
+      assign count = total | minus: start
+      if count > per_row
+        assign count = per_row
+      endif
+    -%}
+    <div class="lal-mw__scroll" tabindex="0" role="region" aria-label="{{ section.settings.heading | escape }} {{ r }}/{{ rows }}">
+      <div class="lal-mw__row" style="--n:{{ count }}">
+        <svg class="lal-mw__string" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 2 Q50 {{ sag | times: 2 | plus: 2 }} 100 2" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <ul role="list">
+          {%- for block in section.blocks limit: per_row offset: start -%}
+            {%- liquid
+              assign t = forloop.index0 | plus: 0.5 | divided_by: count
+              assign u = 1 | minus: t
+              assign y = t | times: u | times: 4 | times: sag | round: 1
+              assign k = start | plus: forloop.index0 | modulo: 7
+              case k
+                when 0
+                  assign tilt = '-3.2'
+                when 1
+                  assign tilt = '2.1'
+                when 2
+                  assign tilt = '-1.2'
+                when 3
+                  assign tilt = '3.4'
+                when 4
+                  assign tilt = '-2.4'
+                when 5
+                  assign tilt = '1.4'
+                else
+                  assign tilt = '-0.6'
+              endcase
+            -%}
+            <li style="--y:{{ y }}px;--tilt:{{ tilt }}deg;--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+              <figure class="lal-mw__card">
+                <span class="lal-mw__peg" aria-hidden="true"></span>
+                <div class="lal-mw__photo">
+                  {%- if block.settings.image != blank -%}
+                    {%- assign alt = block.settings.image.alt | default: section.settings.heading -%}
+                    {{ block.settings.image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '240, 360, 480, 640', sizes: '(min-width: 750px) 200px, 168px', alt: alt }}
+                  {%- else -%}
+                    {{ 'image' | placeholder_svg_tag }}
+                  {%- endif -%}
+                </div>
+                <figcaption>{{ block.settings.caption | escape }}</figcaption>
+              </figure>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  {%- endfor -%}
+</section>
+{%- endif -%}
+
+<style>
+.lal-mw{width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);background:#F5EFE4;color:#1C3752;padding:64px 0;overflow:hidden}
+.lal-mw__head{max-width:1240px;margin:0 auto 32px;padding:0 16px}
+.lal-mw__label{display:block;font-weight:700;font-size:12px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;color:#8A6526;margin:0 0 8px}
+/* The theme draws the gold bar above every h2. */
+#main#main .lal-mw__head h2,.lal-mw__head h2{color:#1C3752;margin:0 0 16px!important}
+.lal-mw__head p{max-width:720px;font-size:17px;line-height:1.7;margin:0}
+.lal-mw__scroll+.lal-mw__scroll{margin-top:-16px}
+.lal-mw__scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lal-mw__scroll::-webkit-scrollbar{display:none}
+.lal-mw__scroll:focus-visible{outline:2px solid #E2C26A;outline-offset:-2px}
+.lal-mw__row{position:relative;min-width:calc(var(--n)*196px);max-width:1440px;margin:0 auto;padding:16px 0 72px}
+.lal-mw__string{position:absolute;left:0;top:16px;width:100%;height:40px;overflow:visible}
+.lal-mw__string path{fill:none;stroke:#8F7A55;stroke-width:2px}
+.lal-mw__row ul{display:flex;list-style:none;margin:0;padding:0}
+.lal-mw__row li{flex:1 1 0;display:flex;justify-content:center;margin:0;padding:0;transform:translateY(var(--y))}
+.lal-mw__card{position:relative;width:min(168px,100%);margin:10px 0 0;padding:10px 10px 0;background:#FFFDF8;border:1px solid #E6DFD2;box-shadow:0 1px 2px rgba(28,55,82,.14),0 10px 18px -8px rgba(28,55,82,.32);transform-origin:50% -8px;transform:rotate(var(--tilt));transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.lal-mw__photo{aspect-ratio:1/1.08;overflow:hidden;background:#E6DFD2}
+.lal-mw__photo img,.lal-mw__photo svg{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.lal-mw__card figcaption{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.3;color:#1C3752;padding:4px 0}
+.lal-mw__peg{position:absolute;z-index:1;left:50%;top:-18px;width:11px;height:34px;margin-left:-6px;border-radius:2px;background:linear-gradient(90deg,#CDB98A 0 44%,#8F7A55 44% 54%,#D9C79C 54%);box-shadow:0 2px 3px rgba(28,55,82,.25)}
+.lal-mw__peg::after{content:"";position:absolute;left:-1px;right:-1px;top:13px;height:3px;background:#55667A}
+@media(min-width:750px){
+  .lal-mw{padding:96px 0}
+  .lal-mw__head{padding:0 24px;margin-bottom:48px}
+  .lal-mw__head p{font-size:18px}
+  .lal-mw__card{width:min(200px,calc(100% - 16px))}
+}
+@media(hover:hover){.lal-mw__card:hover{transform:rotate(0deg) scale(1.04)}}
+@media(prefers-reduced-motion:no-preference){
+  .lal-mw.is-swinging .lal-mw__card{animation:lal-mw-swing 2.6s cubic-bezier(.36,0,.3,1) calc(var(--i)*70ms) both}
+  @keyframes lal-mw-swing{
+    0%{transform:rotate(calc(var(--tilt) + 9deg))}
+    22%{transform:rotate(calc(var(--tilt) - 6deg))}
+    44%{transform:rotate(calc(var(--tilt) + 3.5deg))}
+    66%{transform:rotate(calc(var(--tilt) - 1.8deg))}
+    84%{transform:rotate(calc(var(--tilt) + .7deg))}
+    100%{transform:rotate(var(--tilt))}
+  }
+}
+@media(prefers-reduced-motion:reduce){.lal-mw__card{transition:none}}
+</style>
+<script>
+(function(){
+  var s=document.getElementById('lal-mw-{{ section.id }}');if(!s)return;
+  /* The page body is one block, so move the wall above the text and booking block. */
+  var t=document.querySelector('.lal-diy-text');
+  if(t)t.parentNode.insertBefore(s,t);
+  if(!('IntersectionObserver' in window))return;
+  var o=new IntersectionObserver(function(e){
+    if(!e[0].isIntersecting)return;
+    o.disconnect();s.classList.add('is-swinging');
+    /* Drop the class afterwards so hover works again. */
+    setTimeout(function(){s.classList.remove('is-swinging')},3200);
+  },{threshold:.2});
+  o.observe(s);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Memory wall",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "From our workshop wall" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The memory wall" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Our workshop guests, wearing the glasses they made." },
+    { "type": "range", "id": "per_row", "label": "Photos per string", "min": 4, "max": 7, "step": 1, "default": 6 }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Polaroid",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "caption", "label": "Caption", "info": "Optional. Written under the photo." }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Memory wall", "blocks": [{ "type": "photo" }, { "type": "photo" }, { "type": "photo" }, { "type": "photo" }, { "type": "photo" }, { "type": "photo" }] }
+  ]
+}
+{% endschema %}
