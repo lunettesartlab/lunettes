@@ -10,8 +10,7 @@ def load(k):
     a,_=sf.read('t.wav',dtype='float32');h=480;e=np.array([np.sqrt((a[i:i+h]**2).mean()) for i in range(0,len(a)-h,h)]);v=np.where(e>.006)[0]
     return a[max(0,v[0]*h-2400):v[-1]*h+h+4800]
 A=[load(s[0]) for s in S]
-import render as Rr
-from render import pf,la,NAVY,CREAM,GOLD,ease,diagram
+from render import pf,la,NAVY,CREAM,GOLD,ease
 D=[round((len(a)/sr+LEAD+TAIL)*F) for a in A]+[round(END[3]*F)]
 def wrap(d,t,f,w):
     o=[];c=''
@@ -44,9 +43,7 @@ def frame(i,j):
     k=(i,q)
     if k not in C:C[k]=page(ch[q],sub)
     f=C[k].copy();m=min(int(t/T*len(ims)),len(ims)-1);g=ims[m]
-    if isinstance(g,str):c=diagram(g,t,T)[40:1050,20:1040];c=cv2.resize(c,(W,round(1010*W/1020)))[:CH]
-    else:
-        p=(t/T*len(ims)-m);c=crop(g[0],g[1],g[2]*(1+.07*p),g[3] if len(g)>3 else .5)
+    p=(t/T*len(ims)-m);c=crop(g[0],g[1],g[2]*(1+.07*p),g[3] if len(g)>3 else .5)
     f[CY:CY+CH]=c;return f
 if __name__=='__main__':
     if sys.argv[1:]==['still']:
