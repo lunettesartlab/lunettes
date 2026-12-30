@@ -16,6 +16,11 @@ def base(name):
     if w/h>r: c=int(h*r);im=im.crop(((w-c)//2,0,(w-c)//2+c,h))
     else: c=int(w/r);t=int((h-c)*.5);im=im.crop((0,t,w,t+c))
     return np.asarray(im.resize((2304,1296),Image.LANCZOS))
+LG=Image.open(HERE+'/logo.png')
+def logo(h):return LG.resize((round(LG.width*h/LG.height),h),Image.LANCZOS)
+def chip():
+    g=logo(76);o=Image.new('RGB',(g.width+44,g.height+34),NAVY);o.paste(g,(22,17),g);return np.asarray(o)
+CHIP=chip()
 def ease(t):t=min(max(t,0),1);return t*t*(3-2*t)
 def label(l):
     if not l:return None
@@ -24,6 +29,9 @@ def label(l):
         fh,fs=pf(58),la(36);w=max(d.textlength(h,fh),d.textlength(s,fs))+110
         d.rectangle((90,800,90+w,985),fill=CREAM+(245,));d.rectangle((90,800,98,985),fill=GOLD+(255,))
         d.text((140,820),h,NAVY,fh);d.text((140,912),s,NAVY,fs);return np.asarray(o)
+    if kind=='cta':
+        g=logo(150);d.rectangle((110,150,110+g.width+80,150+g.height+60),fill=NAVY+(255,));o.paste(g,(150,180),g)
+        d.multiline_text((110,415),h,NAVY,pf(84),spacing=16);d.rectangle((113,650,203,655),fill=GOLD+(255,));d.multiline_text((110,685),s,NAVY,la(46),spacing=16);return np.asarray(o)
     x={'side':1080,'left':110,'top':110,'topr':900}[kind];fh,fs=pf(76),la(42)
     if kind in('top','topr'):y=80
     else:
@@ -48,6 +56,11 @@ def frame(i,j):
         if a>0:o,m=C[key];f=(f*(1-m*a)+o*m*a).astype(np.uint8)
     return f
 def full(i,j):
+    f=mix(i,j)
+    if i<len(S)-1:
+        h,w=CHIP.shape[:2];f=f.copy();f[H-40-h:H-40,W-40-w:W-40]=CHIP
+    return f
+def mix(i,j):
     f=frame(i,j)
     if j<X*F and i>0:
         if('prev',i)not in C:C['prev',i]=frame(i-1,dur(i-1)-1).astype(np.float32)

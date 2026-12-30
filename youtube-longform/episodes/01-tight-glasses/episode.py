@@ -20,14 +20,16 @@ TEXT={'01': "By three in the afternoon, you're rubbing the side of your head aga
        'an eye test.',
  '13': "And if it's only one side? Most faces are slightly uneven. One ear can sit a little higher, or further back. So a frame that's perfectly "
        'straight on the table can still press on one side of you.',
- '14': 'So what helps? First, the arms are opened, so they touch both sides lightly. Then each arm is shaped to your head, one side at a time.',
+ '14': "So here's how we do it at Lunettes Art Lab. First, we find where it presses. Then we open the arms, so they touch both sides lightly.",
+ '14c': "Next, we shape each arm to your head, one side at a time. And we check your nose, sides and ears again, together.",
  '15': 'Now the frame rests along your head, instead of gripping it. The hold comes from three places working together. Your nose, the sides of your '
        'head, and behind your ears.',
  '16': 'Sometimes, though, the frame is simply too narrow. Adjusting can only do so much. Then a wider frame is usually the better answer.',
+ '16c': "And if you choose new glasses with us, we fit the frame before we measure your lenses. Then we fit it again, when you collect them.",
  '17': "One important thing. If head pain is new or severe, comes with a sore jaw or scalp, or continues without your glasses, that's not a fitting "
        'problem. See your GP or optometrist promptly. For sudden vision changes, eye pain, flashes, or new floaters, get urgent care.',
  '18': 'So, which side do yours press on? Left, right, or both? Tell us in the comments.',
- '19': "The full guide is linked below. We're Lunettes Art Lab, at 249 Riley Street, Surry Hills, in Sydney."}
+ '19': "And if you'd like us to check yours, book a Signature Fitting. We're Lunettes Art Lab, at 249 Riley Street, Surry Hills, in Sydney."}
 P={'01': [('k01', (0.5, 0.5, 1.0), (0.36, 0.42, 1.12), 'again.'), ('k02', (0.5, 0.5, 1.0), (0.36, 0.42, 1.2), None)],
  '02': [('k03', (0.5, 0.5, 1.0), (0.45, 0.45, 1.08), 'eases.'), ('k01', (0.36, 0.42, 1.15), (0.5, 0.5, 1.0), None)],
  '03': [('push', (0.5, 0.5, 1.0), (0.5, 0.5, 1.06), None)],
@@ -41,9 +43,11 @@ P={'01': [('k01', (0.5, 0.5, 1.0), (0.36, 0.42, 1.12), 'again.'), ('k02', (0.5, 
  '11': [('k15', (0.5, 0.5, 1.0), (0.6, 0.48, 1.12), 'mirror.'), ('k06', (0.5, 0.5, 1.0), (0.54, 0.5, 1.06), None)],
  '12': [('k06', (0.66, 0.42, 1.2), (0.7, 0.42, 1.4), None)],
  '13': [('k08', (0.5, 0.5, 1.0), (0.5, 0.45, 1.08), 'further back.'), ('k07', (0.5, 0.5, 1.0), (0.62, 0.45, 1.15), None)],
- '14': [('k09', (0.5, 0.5, 1.0), (0.5, 0.5, 1.1), 'lightly.'), ('k10', (0.5, 0.5, 1.0), (0.5, 0.42, 1.1), None)],
+ '14': [('k09', (0.5, 0.5, 1.0), (0.5, 0.5, 1.1), None)],
+ '14c': [('k10', (0.5, 0.5, 1.0), (0.4, 0.42, 1.12), None)],
  '15': [('k22', (.5,.5,1.0), (.45,.48,1.08), None)],
  '16': [('k23', (0.5, 0.5, 1.0), (0.48, 0.5, 1.08), None)],
+ '16c': [('k10', (0.38, 0.42, 1.25), (0.5, 0.5, 1.0), None)],
  '17': [('k12', (0.5, 0.5, 1.0), (0.5, 0.5, 1.04), 'promptly.'), ('eye', (0.5, 0.5, 1.0), (0.5, 0.48, 1.08), None)],
  '18': [('k13', (0.5, 0.5, 1.0), (0.55, 0.48, 1.06), None)],
  '19': [('street', (0.5, 0.5, 1.06), (0.5, 0.5, 1.0), None)]}
@@ -56,6 +60,7 @@ LABEL={'03': ('side', 'WHY DO TIGHT\nGLASSES STILL\nSLIP DOWN?', ''),
  '13a': ('box', 'ONLY ONE SIDE HURTS?', 'Few heads are perfectly even'),
  '15': ('side', 'RESTING,\nNOT GRIPPING', 'Nose, sides, behind the ears'),
  '18': ('box', 'LEFT, RIGHT, OR BOTH?', 'Tell us in the comments'),
- '19': ('left', 'LUNETTES\nART LAB', '249 Riley Street\nSurry Hills, Sydney\nlunettesartlab.com'),
+ '14': ('box', 'HOW WE DO IT', 'Lunettes Art Lab, Surry Hills'),
+ '19': ('cta', 'BOOK A\nSIGNATURE FITTING', 'About 15 minutes\n249 Riley Street, Surry Hills\nlunettesartlab.com'),
  '17a': ('top', "WHEN IT ISN'T THE FIT", 'See your GP or optometrist')}
-FAST=['01a', '05', '13b', '14b']
+FAST=['01a', '05', '13b', '16c']
