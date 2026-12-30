@@ -42,8 +42,10 @@ def page(text,last=False):
     f=la(47,1);y=1212
     for l in wrap(d,text,f,700):put(d,y,l,INK,f);y+=70
     return np.asarray(im)
+IM={}
 def crop(name,cx,z,cy=.5):
-    a=np.asarray(Image.open(f'img/{name}.jpg').convert('RGB'));h,w=a.shape[:2];hh=h/z;ww=hh*W/CH
+    if name not in IM:IM[name]=np.asarray(Image.open(f'img/{name}.jpg').convert('RGB'))
+    a=IM[name];h,w=a.shape[:2];hh=h/z;ww=hh*W/CH
     if ww>w:ww=w;hh=ww*CH/W
     x=min(max(cx*w-ww/2,0),w-ww);y=min(max(cy*h-hh/2,0),h-hh);k=ww/W
     return cv2.warpAffine(a,np.float32([[k,0,x],[0,k,y]]),(W,CH),flags=cv2.INTER_AREA|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)

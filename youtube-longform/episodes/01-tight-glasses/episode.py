@@ -50,7 +50,7 @@ P={'01': [('k01', (0.5, 0.5, 1.0), (0.36, 0.42, 1.12), 'again.'), ('k02', (0.5, 
  '16c': [('k10', (0.38, 0.42, 1.25), (0.5, 0.5, 1.0), None)],
  '17': [('k12', (0.5, 0.5, 1.0), (0.5, 0.5, 1.04), 'promptly.'), ('eye', (0.5, 0.5, 1.0), (0.5, 0.48, 1.08), None)],
  '18': [('k13', (0.5, 0.5, 1.0), (0.55, 0.48, 1.06), None)],
- '19': [('street', (0.5, 0.5, 1.06), (0.5, 0.5, 1.0), None)]}
+ '19': [('end_street', (0.5, 0.5, 1.06), (0.5, 0.5, 1.0), None)]}
 LABEL={'03': ('side', 'WHY DO TIGHT\nGLASSES STILL\nSLIP DOWN?', ''),
  '04': ('side', 'TIGHT IS NOT\nTHE SAME\nAS SECURE', ''),
  '05': ('side', 'IT STARTS AT\nYOUR TEMPLES', 'The arms press in too early'),

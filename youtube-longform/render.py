@@ -50,6 +50,9 @@ def label(l):
     if s:put(d,x,y+66,s,fs,INK,1,68)
     return np.asarray(o)
 C={}
+def cut(o):
+    # 글자가 있는 부분만 섞어서 빨리 그린다
+    y,x=np.nonzero(o[...,3]);r=np.s_[y.min():y.max()+1,x.min():x.max()+1];o=o[r];return o[...,:3].astype(np.float32),o[...,3:].astype(np.float32)/255,r
 def frame(i,j):
     s=S[i];n=dur(i);t=j/F
     if s[1] not in C:C[s[1]]=base(s[1])
@@ -59,10 +62,10 @@ def frame(i,j):
     f=cv2.warpAffine(b,M,(W,H),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
     key=('L',i)
     if key not in C:
-        o=label(s[4]);C[key]=None if o is None else(o[...,:3].astype(np.float32),o[...,3:].astype(np.float32)/255)
+        o=label(s[4]);C[key]=None if o is None else cut(o)
     if C[key]:
         a=ease((t-.5)/.7)
-        if a>0:o,m=C[key];f=(f*(1-m*a)+o*m*a).astype(np.uint8)
+        if a>0:o,m,r=C[key];g=f[r];f[r]=(g*(1-m*a)+o*m*a).astype(np.uint8)
     return f
 def full(i,j):
     f=mix(i,j)
@@ -83,6 +86,6 @@ if __name__=='__main__':
         for i in range(len(S)):Image.fromarray(full(i,int(dur(i)*.93))).resize((640,360)).save(f'out/s{S[i][0]}.png')
     else:
         for a in sys.argv[1:]:
-            i=int(a);p=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {F} -i - -c:v libx264 -threads 1 -preset veryfast -crf 17 -pix_fmt yuv420p out/{S[i][0]}.mp4'.split(),stdin=subprocess.PIPE)
+            i=int(a);p=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {F} -i - -c:v libx264 -threads 1 -preset veryfast -crf 20 -pix_fmt yuv420p out/{S[i][0]}.mp4'.split(),stdin=subprocess.PIPE)
             for j in range(dur(i)):p.stdin.write(full(i,j).tobytes())
             p.stdin.close();p.wait()
