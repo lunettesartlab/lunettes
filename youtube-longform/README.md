@@ -1,18 +1,19 @@
 # 유튜브 롱폼
 
-너트 안경사가 안경 고민을 풀어 주는 시리즈. GoMotion의 `stickman-long` 모델에 우리 캐릭터와 과슈 그림체를 넣어 만든다.
+블로그 글 하나를 편안한 과슈 그림과 느긋한 내레이션으로 풀어 주는 시리즈.
 
-- 캐릭터: `character/nut-optician.jpg`, 그림체: `character/style.jpg`. 모든 영상에서 같은 그림을 쓴다.
-- 목소리: 모든 영상에서 Rigel(영국식 남자)로 고정한다. `make.py`에 정해져 있다.
-- 비용: 1분에 16크레딧. 100크레딧을 넘으면 주문되지 않는다.
-- 만들기: `make.py quote`, `order`, `status` 순서로 쓴다. 대본은 `episodes/`에 둔다.
-- 영상 파일은 저장소에 넣지 않는다.
+- 그림체: `style.jpg`. 남색, 크림색, 정원 초록의 차분한 과슈. 정해진 캐릭터는 없고, 그림은 항상 **그 순간 말하는 내용**을 보여준다.
+- 그림 만들기: Higgsfield `gpt_image_2_6`, 16:9, 2k, high. `style.jpg`를 참고 그림으로 넣는다. 한 편에 15~17장.
+- 목소리: Higgsfield `elevenlabs_v4`, Callum(`858499d9-fef5-40e1-bc29-b4dc661dc283`), stability 0.6. 모든 편에서 같게 한다.
+  문장 앞에 `[relaxed, warm, unhurried, soft Australian accent]`, 쉬는 곳에 `[pause]`를 넣는다. 한 번에 8개까지만 돌아간다.
+- 음악: 가사 없는 잔잔한 피아노와 기타를 아주 작게 깐다.
+- 편집: `episodes/<편>/episode.py`에 문장, 그림, 화면 글자를 적고, `img/`, `mp3/`, `music.mp3`가 있는 작업 폴더에서 `build.sh`를 실행한다. `build.sh python3 still`은 장면 미리보기만 만든다.
+- 필요한 것: ffmpeg, Python의 numpy, opencv-python-headless, pillow, soundfile.
+- 그림, 소리, 영상 파일은 저장소에 넣지 않는다.
 
-## 완성본에서 꼭 볼 것
+## 올리기 전에 볼 것
 
-첫 편에서 실제로 나온 문제다. 있으면 그 장면만 새 그림으로 바꾼 뒤 올린다.
-
-- 너트 머리에 사람 얼굴이 생긴 장면
-- 간판이나 화면 글자의 철자 (첫 편은 "EYEWERR")
-- 적십자 표시: 법으로 보호되는 표시라 쓰지 않는다
-- 말하는 개수와 그림의 개수가 다른 장면
+- 그림이 말하는 내용과 맞는지 (개수, 좌우, 좁다와 넓다)
+- 손가락, 안경다리, 렌즈 개수
+- 화면 글자의 철자
+- 적십자 표시와 다른 브랜드 로고가 없는지
