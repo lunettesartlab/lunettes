@@ -52,13 +52,13 @@ def diagram(kind,t,D):
     ys=np.linspace(310.5,879.5,140);d.polygon(P([(cx-hw(y),y)for y in ys]+[(cx+hw(y),y)for y in ys[::-1]]),fill=SKIN)
     # hair
     yh=np.linspace(400,879.5,120);top=[(cx+(hw(400)+6)*u,400+58*(1-u*u)**.5) for u in np.linspace(1,-1,60)]
-    d.polygon(P([(cx-hw(y)-6,y)for y in yh]+[(cx+hw(y)+6,y)for y in yh[::-1]]+top),fill=(150,146,150))
+    d.polygon(P([(cx-hw(y)-6,y)for y in yh]+[(cx+hw(y)+6,y)for y in yh[::-1]]+top),fill=NAVY)
     for j in range(-6,7):
         for m,(q0,q1) in enumerate([(.10,.42),(.36,.70),(.62,.93)]):
             q0+=.03*((j*7+m*3)%5-2);q0=max(q0,.17);q1+=.02*((j*5+m)%5-2);pts=[]
             for q in np.linspace(q0,q1,24):
                 y=430+q*430;pts.append((cx+j/7*hw(y)*.98,y))
-            d.line(P(pts),fill=(196,190,186)if(j+m)%2 else(120,118,128),width=7 if(j+m)%3 else 11,joint='curve')
+            d.line(P(pts),fill=(52,73,115)if(j+m)%2 else(40,58,97),width=7 if(j+m)%3 else 11,joint='curve')
     # glasses
     def stroke(pts,w):
         pts=np.array(pts,float);sg=np.hypot(*np.diff(pts,axis=0).T);L=np.r_[0,np.cumsum(sg)];q=np.linspace(0,L[-1],int(L[-1]/1.5)+2)
