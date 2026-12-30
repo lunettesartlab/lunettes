@@ -62,5 +62,5 @@ LABEL={'03': ('side', 'WHY DO TIGHT\nGLASSES STILL\nSLIP DOWN?', ''),
  '18': ('box', 'LEFT, RIGHT, OR BOTH?', 'Tell us in the comments'),
  '14': ('box', 'HOW WE DO IT', 'Lunettes Art Lab, Surry Hills'),
  '19': ('cta', 'BOOK A\nSIGNATURE FITTING', 'About 15 minutes\n249 Riley Street, Surry Hills\nlunettesartlab.com'),
- '17a': ('top', "WHEN IT ISN'T THE FIT", 'See your GP or optometrist')}
+ '17a': ('box', "WHEN IT ISN'T THE FIT", 'See your GP or optometrist')}
 FAST=['01a', '05', '13b', '16c']
