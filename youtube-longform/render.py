@@ -5,7 +5,7 @@ from scenes import S
 cv2.setNumThreads(1)
 W,H,F=1920,1080,25;LEAD,TAIL,X=.45,.75,.8
 NAVY=(27,42,73);RUST=(190,78,48);GOLD=(201,150,50);SKIN=(246,205,168);CREAM=(253,234,205)
-PAPER=(253,241,221);INK=(62,72,96)  # 눈이 편한 크림 종이색 바탕, 부드러운 남색 글자
+LOGOBLUE=(28,55,82);PAPER=(253,241,221);INK=(62,72,96)  # 눈이 편한 크림 종이색 바탕, 부드러운 남색 글자
 def pf(s):
     f=ImageFont.truetype(HERE+'/fonts/pf.ttf',s);f.set_variation_by_axes([600]);return f
 def la(s,b=0):return ImageFont.truetype(HERE+'/fonts/latob.ttf' if b else HERE+'/fonts/lato.ttf',s)
@@ -19,9 +19,9 @@ def base(name):
     return np.asarray(im.resize((2304,1296),Image.LANCZOS))
 LG=Image.open(HERE+'/logo.png')
 def logo(h):return LG.resize((round(LG.width*h/LG.height),h),Image.LANCZOS)
-def chip():
-    # 크림 바탕에 남색 로고
-    g=logo(80);o=Image.new('RGB',(g.width+48,g.height+36),PAPER);o.paste(NAVY,(24,18),g);return np.asarray(o)
+def chip(h=76):
+    # 공식 로고 그대로: 파란 상자(LOGOBLUE)에 금색 글자
+    g=logo(h);m=round(h*.29);n=round(h*.22);o=Image.new('RGB',(g.width+2*m,g.height+2*n),LOGOBLUE);o.paste(g,(m,n),g);return np.asarray(o)
 def tw(d,t,f,k):return sum(d.textlength(t[i:i+2],f,features=['-liga'])-(d.textlength(t[i+1],f) if i+1<len(t) else 0)+k for i in range(len(t)))
 def put(d,x,y,t,f,c,k,lh):
     # 글자 사이 k px, 줄 사이 lh px
@@ -40,7 +40,7 @@ def label(l):
         d.rounded_rectangle((90,786,90+w,990),18,fill=PAPER+(248,))
         put(d,142,806,h,fh,NAVY,1.5,80);put(d,142,908,s,fs,INK,1,60);return np.asarray(o)
     if kind=='cta':
-        g=logo(170);o.paste(NAVY,(113,170),g);y=put(d,110,405,h,pf(72),NAVY,1.5,104)
+        o.paste(Image.fromarray(chip(150)),(110,150));y=put(d,110,405,h,pf(72),NAVY,1.5,104)
         d.rectangle((113,y+14,203,y+19),fill=GOLD+(255,));put(d,110,y+52,s,la(48,1),INK,1,72);return np.asarray(o)
     x={'side':1080,'left':110,'top':110,'topr':900}[kind];fh,fs=pf(76),la(46,1)
     if kind in('top','topr'):y=80

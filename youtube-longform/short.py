@@ -11,7 +11,7 @@ def load(k):
     return a[max(0,v[0]*h-2400):v[-1]*h+h+4800]
 A=[load(s[0]) for s in S]
 PAPER=(253,241,221);INK=(62,72,96)  # 눈이 편한 크림 종이색 바탕, 부드러운 남색 글자
-from render import logo,pf,la,NAVY,CREAM,GOLD,ease
+from render import chip,logo,pf,la,NAVY,CREAM,GOLD,ease
 D=[round((len(a)/sr+LEAD+TAIL)*F) for a in A];D[-1]+=round(1.8*F)
 def put(d,y,t,c,f,k=1.5):
     # 글자 사이를 k px 넓혀 가운데에 쓴다
@@ -31,7 +31,7 @@ def wrap(d,t,f,w):
     while w>200 and len(go(w-10))==n:w-=10
     return go(w)
 def page(text,last=False):
-    im=Image.new('RGB',(W,H),PAPER);d=ImageDraw.Draw(im);g=logo(100);im.paste(NAVY,((W-g.width)//2,1470),g)
+    im=Image.new('RGB',(W,H),PAPER);d=ImageDraw.Draw(im);g=Image.fromarray(chip(88));im.paste(g,((W-g.width)//2,1470))
     if last:
         put(d,1050,CTA[0],NAVY,pf(68));y=1190
         for l in CTA[1:]:put(d,y,l,INK,la(48,1));y+=80
