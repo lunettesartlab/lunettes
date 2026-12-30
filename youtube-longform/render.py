@@ -37,17 +37,17 @@ def label(l):
     kind,h,s=l;o=Image.new('RGBA',(W,H),(0,0,0,0));d=ImageDraw.Draw(o)
     if kind=='box':
         fh,fs=pf(58),la(42,1);w=max(tw(d,h,fh,1.5),tw(d,s,fs,1))+110
-        d.rounded_rectangle((90,786,90+w,990),18,fill=PAPER+(248,))
-        put(d,142,806,h,fh,NAVY,1.5,80);put(d,142,908,s,fs,INK,1,60);return np.asarray(o)
+        d.rounded_rectangle((90,776,90+w,990),18,fill=PAPER+(248,))
+        put(d,142,794,h,fh,NAVY,1.5,80);put(d,142,910,s,fs,INK,1,60);return np.asarray(o)
     if kind=='cta':
         o.paste(Image.fromarray(chip(150)),(110,150));y=put(d,110,405,h,pf(72),NAVY,1.5,104)
-        d.rectangle((113,y+14,203,y+19),fill=GOLD+(255,));put(d,110,y+52,s,la(48,1),INK,1,72);return np.asarray(o)
+        d.rectangle((113,y+18,203,y+23),fill=GOLD+(255,));put(d,110,y+66,s,la(48,1),INK,1,72);return np.asarray(o)
     x={'side':1080,'left':110,'top':110,'topr':900}[kind];fh,fs=pf(76),la(46,1)
     if kind in('top','topr'):y=80
     else:
-        n=h.count('\n')+1;m=(s.count('\n')+1)if s else 0;y=int(540-(n*108+m*68+(60 if s else 0))/2)
-    y=put(d,x,y,h,fh,NAVY,1.5,108);d.rectangle((x+3,y+10,x+93,y+15),fill=GOLD+(255,))
-    if s:put(d,x,y+46,s,fs,INK,1,68)
+        n=h.count('\n')+1;m=(s.count('\n')+1)if s else 0;y=int(540-(n*108+m*68+(80 if s else 0))/2)
+    y=put(d,x,y,h,fh,NAVY,1.5,108);d.rectangle((x+3,y+18,x+93,y+23),fill=GOLD+(255,))
+    if s:put(d,x,y+66,s,fs,INK,1,68)
     return np.asarray(o)
 C={}
 def frame(i,j):

@@ -4,7 +4,7 @@ import subprocess,textwrap,numpy as np,cv2,soundfile as sf
 from PIL import Image,ImageDraw
 from short_episode import TITLE,S,CTA
 os.makedirs('swav',exist_ok=True);sr=48000;F=25;TEMPO=.95;LEAD,TAIL=.2,.35
-W,H,CY,CH=1080,1920,200,800  # 인스타 피드는 위아래 285px을 자른다. 글자와 로고는 y 430~1540 안에만 둔다
+W,H,CY,CH=1080,1920,200,750  # 인스타 피드는 위아래 285px을 자른다. 글자와 로고는 y 430~1540 안에만 둔다
 def load(k):
     subprocess.run(['ffmpeg','-v','error','-y','-i',f'smp3/{k}.mp3','-ac','1','-ar',str(sr),'-af',f'atempo={TEMPO},loudnorm=I=-17:TP=-2:LRA=9','ts.wav'],check=True)
     a,_=sf.read('ts.wav',dtype='float32');h=480;e=np.array([np.sqrt((a[i:i+h]**2).mean()) for i in range(0,len(a)-h,h)]);v=np.where(e>.006)[0]
@@ -31,15 +31,15 @@ def wrap(d,t,f,w):
     while w>200 and len(go(w-10))==n:w-=10
     return go(w)
 def page(text,last=False):
-    im=Image.new('RGB',(W,H),PAPER);d=ImageDraw.Draw(im);g=Image.fromarray(chip(88));im.paste(g,((W-g.width)//2,1470))
+    im=Image.new('RGB',(W,H),PAPER);d=ImageDraw.Draw(im);g=Image.fromarray(chip(88));im.paste(g,((W-g.width)//2,1488))
     if last:
-        put(d,1050,CTA[0],NAVY,pf(68));y=1190
+        put(d,1020,CTA[0],NAVY,pf(68));y=1176
         for l in CTA[1:]:put(d,y,l,INK,la(48,1));y+=80
         return np.asarray(im)
-    f=pf(58);y=1024
+    f=pf(58);y=976
     for l in TITLE.split('\n'):put(d,y,l,NAVY,f);y+=78
-    d.rectangle((W/2-45,1194,W/2+45,1198),fill=GOLD)
-    f=la(47,1);y=1222
+    d.rectangle((W/2-45,1160,W/2+45,1164),fill=GOLD)
+    f=la(47,1);y=1212
     for l in wrap(d,text,f,700):put(d,y,l,INK,f);y+=70
     return np.asarray(im)
 def crop(name,cx,z,cy=.5):
