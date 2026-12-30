@@ -6,7 +6,7 @@ S=[
 ('s3',"So bending them in tighter can make it worse.",[('k16',.4,1.0)]),
 ('s4',"Try this. Slide one finger between each arm and your head, just in front of your ear.",[('k06', .75,1.05)]),
 ('s5',"If one side digs in, the fit probably needs adjusting.",[('k07', .72,1.05)]),
-('s6',"At Lunettes Art Lab, we find where it presses, open the arms gently, and shape each side to your head.",[('k09',.42,1.0),('k10',.36,1.0)]),
+('s6',"At Lunettes Art Lab, we find where it presses, open the arms gently, and shape each side to your head.",[('k09',.42,1.0),('k10',.53,1.0)]),
 ('s7',"So, which side do yours press on? Left, right, or both?",[('k13', .75,1.0)]),
 ('s8',"Want us to check yours? Book a Signature Fitting, with us in Surry Hills.",[('k22',.3,1.0)]),
 ]

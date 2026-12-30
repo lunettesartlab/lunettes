@@ -7,6 +7,6 @@ S=[
 ('s4',"Your prescription doesn't show that habit.",[('v05',.42,1.0)]),
 ('s5',"So at Lunettes Art Lab, a VR scan records how your eyes and head move. For compatible lenses, that can help shape the design.",[('v09',.3,1.0),('v10',.45,1.0)]),
 ('s6',"It isn't an eye test, and it can't guarantee you'll adapt. But it starts with how you really look at things.",[('k22',.3,1.0)]),
-('s7',"Choosing new lenses? Book a Personalised Vision Scan, with us in Surry Hills.",[('v11',.4,1.0)]),
+('s7',"Choosing new lenses? Book a Personalised Vision Scan, with us in Surry Hills.",[('v11',.52,1.0)]),
 ]
 CTA=("Book a Vision Scan","249 Riley Street, Surry Hills","lunettesartlab.com")
