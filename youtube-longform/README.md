@@ -24,3 +24,14 @@
 - 손가락, 안경다리, 렌즈 개수
 - 화면 글자의 철자
 - 적십자 표시와 다른 브랜드 로고가 없는지
+
+## 올리기와 설명 글
+
+- 유튜브와 틱톡이 Uplika 한도에 막히면 Metricool(brand 8188036, Australia/Sydney)의 createScheduledPost로 바로 올린다. 같은 영상이 두 번 올라가지 않게, 올라간 것을 확인한 뒤 Uplika 예약을 지운다. 틱톡은 tiktokData.title이 꼭 필요하다.
+- 유튜브 설명 순서(긴 영상과 쇼츠 모두, 블로그 링크는 빠뜨리지 않는다):
+  1. 첫 두 줄: 궁금증과 얻는 것.
+  2. 📖 Read the full guide: 블로그 주소(utm_source=youtube&utm_medium=video, utm_campaign은 longform 또는 shortform). 📅 예약 링크.
+  3. 글 내용을 따른 짧은 설명. 긴 영상은 captions.srt의 시각으로 시간표(0:00부터, 10초 이상 간격)를 넣는다.
+  4. 💬 댓글 질문, 루네트가 어떻게 하는지, 방문이나 예약 권유.
+  5. 주소, 전화, 홈페이지, 출처(긴 영상), 일반 정보와 AI 안내, 해시태그 3개.
+- 쇼츠 설명의 링크는 유튜브에서 눌러지지 않는다. 첫 줄에 lunettesartlab.com을 글자로도 적는다.
