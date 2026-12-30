@@ -8,14 +8,14 @@
 - 그림 만들기: Higgsfield `gpt_image_2_6`, 16:9, 2k, high. `style.jpg`(그림체)와 `glasses.jpg`(안경 기준 그림) 두 장을 참고 그림으로 넣는다. 같은 그림을 세로 쇼츠에도 쓴다.
 - 목소리: Higgsfield `elevenlabs_v4`, Callum(`858499d9-fef5-40e1-bc29-b4dc661dc283`), stability 0.6. 모든 편에서 같게 한다.
   문장 앞에 `[relaxed, warm, unhurried, soft Australian accent]`, 쉬는 곳에 `[pause]`를 넣는다. 한 번에 8개까지만 돌아간다.
-- 음악: 가사 없는 잔잔한 피아노와 기타를 잔잔하게 깐다. 목소리보다 약 11dB 작게(너무 작으면 음악이 없는 것처럼 들린다).
+- 음악: 모든 편에 `music.mp3` 한 곡을 똑같이 쓴다. 새로 만들지 않는다. 작업 폴더에 복사해서 쓴다. 가사 없는 피아노와 기타를 잔잔하게 깐다. 목소리보다 약 11dB 작게(너무 작으면 음악이 없는 것처럼 들린다).
 - 편집: `episodes/<편>/episode.py`에 문장, 그림, 화면 글자를 적고, `img/`, `mp3/`, `music.mp3`가 있는 작업 폴더에서 `build.sh`를 실행한다. `build.sh python3 still`은 장면 미리보기만 만든다.
 - 쇼츠: `short_episode.py`를 같은 작업 폴더에 두고 소리는 `smp3/`에 넣어 `short.py`를 실행한다. `short.py still`은 미리보기만 만든다.
 - 로고: `logo.png`(공식 금색 로고)를 남색 바탕 위에 두 영상 모두 처음부터 끝까지 보이게 둔다.
 - 안 잘리게: 인스타 피드는 세로 영상의 위아래를 285px씩 자르고 계정 이름으로 위쪽을 더 덮는다. 쇼츠의 글자와 로고는 세로 430~1540px 안에만 둔다.
 - 끝맺음: 블로그 글의 해결 순서를 따라 루네트 아트 랩이 실제로 어떻게 맞추는지 보여주고, 마지막 화면과 목소리로 예약(Signature Fitting 등 글에 있는 서비스)을 권한다.
 - 필요한 것: ffmpeg, Python의 numpy, opencv-python-headless, pillow, soundfile.
-- 그림, 소리, 영상 파일은 저장소에 넣지 않는다.
+- 편마다 만든 그림, 소리, 영상 파일은 저장소에 넣지 않는다. 늘 같이 쓰는 `music.mp3`, `logo.png`, `style.jpg`, `glasses.jpg`만 둔다.
 
 ## 올리기 전에 볼 것
 
