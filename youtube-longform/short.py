@@ -4,30 +4,43 @@ import subprocess,textwrap,numpy as np,cv2,soundfile as sf
 from PIL import Image,ImageDraw
 from short_episode import TITLE,S,CTA
 os.makedirs('swav',exist_ok=True);sr=48000;F=25;TEMPO=.95;LEAD,TAIL=.2,.35
-W,H,CY,CH=1080,1920,200,850  # 인스타 피드는 위아래 285px을 자른다. 글자와 로고는 y 430~1540 안에만 둔다
+W,H,CY,CH=1080,1920,200,800  # 인스타 피드는 위아래 285px을 자른다. 글자와 로고는 y 430~1540 안에만 둔다
 def load(k):
     subprocess.run(['ffmpeg','-v','error','-y','-i',f'smp3/{k}.mp3','-ac','1','-ar',str(sr),'-af',f'atempo={TEMPO},loudnorm=I=-17:TP=-2:LRA=9','ts.wav'],check=True)
     a,_=sf.read('ts.wav',dtype='float32');h=480;e=np.array([np.sqrt((a[i:i+h]**2).mean()) for i in range(0,len(a)-h,h)]);v=np.where(e>.006)[0]
     return a[max(0,v[0]*h-2400):v[-1]*h+h+4800]
 A=[load(s[0]) for s in S]
+PAPER=(253,241,221);INK=(62,72,96)  # 눈이 편한 크림 종이색 바탕, 부드러운 남색 글자
 from render import logo,pf,la,NAVY,CREAM,GOLD,ease
 D=[round((len(a)/sr+LEAD+TAIL)*F) for a in A];D[-1]+=round(1.8*F)
+def put(d,y,t,c,f,k=1.5):
+    # 글자 사이를 k px 넓혀 가운데에 쓴다
+    w=[d.textlength(t[i:i+2],f,features=['-liga'])-(d.textlength(t[i+1],f) if i+1<len(t) else 0)+k for i in range(len(t))]
+    x=(W-sum(w)+k)/2
+    if x<70:raise SystemExit('글자가 화면 폭을 넘는다: '+t)
+    for h,q in zip(t,w):d.text((x,y),h,c,f);x+=q
 def wrap(d,t,f,w):
-    o=[];c=''
-    for x in t.split():
-        if d.textlength((c+' '+x).strip(),f)>w:o.append(c);c=x
-        else:c=(c+' '+x).strip()
-    return o+[c]
+    # 줄 길이를 고르게 나눠 한 단어만 남는 줄이 없게 한다
+    def go(w):
+        o=[];c=''
+        for x in t.split():
+            if d.textlength((c+' '+x).strip(),f)>w:o.append(c);c=x
+            else:c=(c+' '+x).strip()
+        return o+[c]
+    n=len(go(w))
+    while w>200 and len(go(w-10))==n:w-=10
+    return go(w)
 def page(text,last=False):
-    im=Image.new('RGB',(W,H),NAVY);d=ImageDraw.Draw(im);g=logo(110);im.paste(g,(70,1428),g)
+    im=Image.new('RGB',(W,H),PAPER);d=ImageDraw.Draw(im);g=logo(100);im.paste(NAVY,((W-g.width)//2,1470),g)
     if last:
-        d.text((70,1085),CTA[0],GOLD,pf(76));y=1200
-        for l in CTA[1:]:d.text((70,y),l,CREAM,la(50,1));y+=68
+        put(d,1050,CTA[0],NAVY,pf(68));y=1190
+        for l in CTA[1:]:put(d,y,l,INK,la(48,1));y+=80
         return np.asarray(im)
-    f=pf(60);y=1068
-    for l in TITLE.split('\n'):d.text((70,y),l,GOLD,f);y+=68
-    f=la(50,1);y=1220
-    for l in wrap(d,text,f,850):d.text((70,y),l,CREAM,f);y+=60
+    f=pf(58);y=1024
+    for l in TITLE.split('\n'):put(d,y,l,NAVY,f);y+=78
+    d.rectangle((W/2-45,1194,W/2+45,1198),fill=GOLD)
+    f=la(47,1);y=1222
+    for l in wrap(d,text,f,700):put(d,y,l,INK,f);y+=70
     return np.asarray(im)
 def crop(name,cx,z,cy=.5):
     a=np.asarray(Image.open(f'img/{name}.jpg').convert('RGB'));h,w=a.shape[:2];hh=h/z;ww=hh*W/CH
@@ -36,7 +49,12 @@ def crop(name,cx,z,cy=.5):
     return cv2.warpAffine(a,np.float32([[k,0,x],[0,k,y]]),(W,CH),flags=cv2.INTER_AREA|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
 C={}
 def chunks(t):
-    f=la(50,1);d=ImageDraw.Draw(Image.new('RGB',(9,9)));L=wrap(d,t,f,850);return [' '.join(L[i:i+3]) for i in range(0,len(L),3)]
+    # 한 화면에 세 줄까지. 넘으면 문장이나 쉼표에서 나눈다
+    f=la(47,1);d=ImageDraw.Draw(Image.new('RGB',(9,9)))
+    if len(wrap(d,t,f,700))<=3:return [t]
+    x=t.split();c=[' '.join(x[:i]) for i in range(1,len(x))]
+    i=min(c,key=lambda l:abs(len(l)*2-len(t))-(60 if l[-1] in '.?!' else 24 if l[-1]==',' else 0))
+    return chunks(i)+chunks(t[len(i)+1:])
 def frame(i,j):
     t=j/F;T=D[i]/F
     text,ims=S[i][1:3];ch=[text] if i==len(S)-1 else chunks(text);n=[len(x) for x in ch];u=t/T*sum(n);q=0

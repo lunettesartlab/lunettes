@@ -5,6 +5,7 @@ from scenes import S
 cv2.setNumThreads(1)
 W,H,F=1920,1080,25;LEAD,TAIL,X=.45,.75,.8
 NAVY=(27,42,73);RUST=(190,78,48);GOLD=(201,150,50);SKIN=(246,205,168);CREAM=(253,234,205)
+PAPER=(253,241,221);INK=(62,72,96)  # 눈이 편한 크림 종이색 바탕, 부드러운 남색 글자
 def pf(s):
     f=ImageFont.truetype(HERE+'/fonts/pf.ttf',s);f.set_variation_by_axes([600]);return f
 def la(s,b=0):return ImageFont.truetype(HERE+'/fonts/latob.ttf' if b else HERE+'/fonts/lato.ttf',s)
@@ -19,26 +20,34 @@ def base(name):
 LG=Image.open(HERE+'/logo.png')
 def logo(h):return LG.resize((round(LG.width*h/LG.height),h),Image.LANCZOS)
 def chip():
-    g=logo(76);o=Image.new('RGB',(g.width+44,g.height+34),NAVY);o.paste(g,(22,17),g);return np.asarray(o)
+    # 크림 바탕에 남색 로고
+    g=logo(80);o=Image.new('RGB',(g.width+48,g.height+36),PAPER);o.paste(NAVY,(24,18),g);return np.asarray(o)
+def tw(d,t,f,k):return sum(d.textlength(t[i:i+2],f,features=['-liga'])-(d.textlength(t[i+1],f) if i+1<len(t) else 0)+k for i in range(len(t)))
+def put(d,x,y,t,f,c,k,lh):
+    # 글자 사이 k px, 줄 사이 lh px
+    for l in t.split('\n'):
+        u=x
+        for i,h in enumerate(l):d.text((u,y),h,c,f);u+=tw(d,l[i:i+2],f,k)-(tw(d,l[i+1],f,k) if i+1<len(l) else 0)
+        y+=lh
+    return y
 CHIP=chip()
 def ease(t):t=min(max(t,0),1);return t*t*(3-2*t)
 def label(l):
     if not l:return None
     kind,h,s=l;o=Image.new('RGBA',(W,H),(0,0,0,0));d=ImageDraw.Draw(o)
     if kind=='box':
-        fh,fs=pf(58),la(36);w=max(d.textlength(h,fh),d.textlength(s,fs))+110
-        d.rectangle((90,800,90+w,985),fill=CREAM+(245,));d.rectangle((90,800,98,985),fill=GOLD+(255,))
-        d.text((140,820),h,NAVY,fh);d.text((140,912),s,NAVY,fs);return np.asarray(o)
+        fh,fs=pf(58),la(42,1);w=max(tw(d,h,fh,1.5),tw(d,s,fs,1))+110
+        d.rounded_rectangle((90,786,90+w,990),18,fill=PAPER+(248,))
+        put(d,142,806,h,fh,NAVY,1.5,80);put(d,142,908,s,fs,INK,1,60);return np.asarray(o)
     if kind=='cta':
-        g=logo(150);d.rectangle((110,150,110+g.width+80,150+g.height+60),fill=NAVY+(255,));o.paste(g,(150,180),g)
-        d.multiline_text((110,415),h,NAVY,pf(84),spacing=16);d.rectangle((113,650,203,655),fill=GOLD+(255,));d.multiline_text((110,685),s,NAVY,la(46),spacing=16);return np.asarray(o)
-    x={'side':1080,'left':110,'top':110,'topr':900}[kind];fh,fs=pf(76),la(42)
+        g=logo(170);o.paste(NAVY,(113,170),g);y=put(d,110,405,h,pf(72),NAVY,1.5,104)
+        d.rectangle((113,y+14,203,y+19),fill=GOLD+(255,));put(d,110,y+52,s,la(48,1),INK,1,72);return np.asarray(o)
+    x={'side':1080,'left':110,'top':110,'topr':900}[kind];fh,fs=pf(76),la(46,1)
     if kind in('top','topr'):y=80
     else:
-        n=h.count('\n')+1;m=(s.count('\n')+1)if s else 0;y=int(540-(n*98+m*58+(50 if s else 0))/2)
-    d.multiline_text((x,y),h,NAVY,fh,spacing=16);b=d.multiline_textbbox((x,y),h,fh,spacing=16)[3]
-    d.rectangle((x+3,b+28,x+93,b+33),fill=GOLD+(255,))
-    if s:d.multiline_text((x,b+56),s,NAVY,fs,spacing=14)
+        n=h.count('\n')+1;m=(s.count('\n')+1)if s else 0;y=int(540-(n*108+m*68+(60 if s else 0))/2)
+    y=put(d,x,y,h,fh,NAVY,1.5,108);d.rectangle((x+3,y+10,x+93,y+15),fill=GOLD+(255,))
+    if s:put(d,x,y+46,s,fs,INK,1,68)
     return np.asarray(o)
 C={}
 def frame(i,j):
