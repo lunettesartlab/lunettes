@@ -103,10 +103,11 @@ function recommend() {
 /* ---------- his voice ---------- */
 function say(text) {
   clearInterval(typeT); if (!text) return; $('ghost').textContent = text; $('live').textContent = ''; bubble.classList.remove('hide'); let i = Stage.CALM ? text.length - 1 : 0;
-  typeT = setInterval(() => { i++; $('live').textContent = text.slice(0, i); Stage.talk(/[aeiou]/i.test(text[i - 1]) ? 1 : .35); if (i >= text.length) { clearInterval(typeT); Stage.talk(0); } }, 28);
+  typeT = setInterval(() => { i++; $('live').textContent = text.slice(0, i); if (i >= text.length) clearInterval(typeT); }, 28);
 }
 
 /* ---------- moving between steps ---------- */
+const worn = () => `wear-${A.shape}-${A.tex}`;   // he puts on the pair they chose
 function reach(i) { for (let k = 1; k < i; k++) { const a = A[STEPS[k].id]; if (!a || !a.length) return k; } return i; }   // never past an unanswered question
 function show(i, mode) {
   clearTimeout(auto); clearTimeout(sayT); clearTimeout(outT); cur = reach(Math.max(0, Math.min(LAST, i))); const s = STEPS[cur];
@@ -114,15 +115,15 @@ function show(i, mode) {
   paint(s, mode === 'first');
 }
 function paint(s, quick) {
-  view.classList.add('out'); Stage.look(false);
-  Stage.set({ step: cur ? cur - 1 : 0, wear: s.id === 'result', ...(A.shape && { shape: A.shape }), tex: cur >= 4 ? A.tex || null : null });
+  view.classList.add('out'); Stage.scene(s.id === 'result' ? worn() : s.id);
+  Stage.ready(s.pick ? s.opts().map(o => s.id + '-' + o[0]) : []); if (STEPS[cur + 1]) Stage.ready([cur + 1 === LAST ? worn() : STEPS[cur + 1].id]);
   outT = setTimeout(() => {
     view.classList.remove('out'); s.id === 'intro' ? intro() : s.id === 'result' ? result() : question(s);
     $('bar').hidden = s.id === 'intro' || s.id === 'result'; $('count').textContent = `${cur} of ${LAST - 1}`;
     $('ticks').innerHTML = Array.from({ length: 26 }, (_, k) => `<li class="${k % 5 ? '' : 'big'} ${k <= cur * 5 ? 'on' : ''}"></li>`).join('');
     $('panel').scrollTop = 0; if (!quick) { scrollTo({ top: 0, behavior: Stage.CALM ? 'auto' : 'smooth' }); const h = view.querySelector('h1,h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
   }, quick ? 0 : 200);
-  sayT = setTimeout(() => { say(s.id === 'result' ? 'There. Yours looks rather good on me. Now, here is what I suggest.' : s.say); if (s.id === 'intro') Stage.wave(); if (s.id === 'result') Stage.joy(2.4); }, quick ? 700 : s.id === 'result' ? 1500 : 350);
+  sayT = setTimeout(() => { say(s.id === 'result' ? 'There. Yours looks rather good on me. Now, here is what I suggest.' : s.say); }, quick ? 700 : s.id === 'result' ? 700 : 350);
 }
 addEventListener('popstate', e => { clearTimeout(auto); clearTimeout(sayT); clearTimeout(outT); cur = reach(e.state && e.state.step || 0); paint(STEPS[cur]); });
 $('back').addEventListener('click', () => show(cur - 1));
@@ -136,18 +137,17 @@ function intro() {
 }
 function question(s) {
   const many = val(s.many), opts = s.opts(), title = val(s.title), hint = val(s.hint), on = k => many ? (A[s.id] || []).includes(k) : A[s.id] === k;
-  const art = { shape: k => `<svg viewBox="-135 -68 270 130" aria-hidden="true"><path d="${Stage.iconPath(k)}"/></svg>`, sheet: k => `<span class="sheet" style="background-image:url(${Stage.swatch(k)})"></span>` }[s.pick] || (() => '');
+  const art = { shape: k => `<img class="sketch" src="${Stage.icon(k)}" alt="" width="420" height="180">`, sheet: k => `<span class="sheet" style="background-image:url('${Stage.swatch(k)}')"></span>` }[s.pick] || (() => '');
   view.innerHTML = `<div class="rule"></div><h2 style="--i:1">${esc(title)}</h2>${hint ? `<p class="lead" style="--i:2">${esc(hint)}</p>` : ''}
     <div class="opts ${s.two ? 'two' : ''} ${many ? 'many' : ''} ${s.pick ? 'pick' : ''} ${s.pick === 'sheet' ? 'sheets' : ''}" role="group" aria-label="${esc(title)}" style="--i:3">${opts.map(([k, l]) => `<button type="button" class="opt" data-k="${k}" aria-pressed="${!!on(k)}">${art(k)}${esc(l)}<i aria-hidden="true"></i></button>`).join('')}</div>
     ${many ? `<div class="actions" style="--i:4"><button class="btn" id="next" type="button" ${(A[s.id] || []).length ? '' : 'disabled'}>Continue</button></div>` : ''}`;
-  const box = view.querySelector('.opts'); box.onpointerenter = () => Stage.look(true); box.onpointerleave = () => Stage.look(false);
+  const box = view.querySelector('.opts');
   box.onclick = e => {
-    const b = e.target.closest('.opt'); if (!b) return; const k = b.dataset.k, line = opts.find(o => o[0] === k)[2]; Stage.nod();
+    const b = e.target.closest('.opt'); if (!b) return; const k = b.dataset.k, line = opts.find(o => o[0] === k)[2];
     if (many) { const a = A[s.id] || []; A[s.id] = a.includes(k) ? a.filter(x => x !== k) : [...a, k]; b.setAttribute('aria-pressed', A[s.id].includes(k)); $('next').disabled = !A[s.id].length; return; }
     if (s.id === 'need' && A.need !== k) delete A.detail;
-    A[s.id] = k; box.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b)); say(line); Stage.look(false);
-    if (s.pick === 'shape') Stage.set({ shape: k, step: 3 }); if (s.pick === 'sheet') Stage.set({ tex: k, step: 4 }); if (s.id === 'test') Stage.set({ step: 5 });
-    if (s.pick) Stage.joy(.9);
+    A[s.id] = k; box.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b)); say(line);
+    if (s.pick) Stage.scene(s.id + '-' + k);
     if (innerWidth < 860) scrollTo({ top: 0, behavior: Stage.CALM ? 'auto' : 'smooth' });
     clearTimeout(auto); auto = setTimeout(() => show(cur + 1), Stage.CALM ? 600 : s.hold || 1300);
   };
@@ -180,7 +180,7 @@ async function send(e) {
   btn.disabled = true; msg.textContent = 'Sending your plan.';
   try {
     const r = await fetch(PLAN_ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ first: $('first').value.trim(), email, news: $('news').checked, need: A.need, detail: picked(), shape: A.shape, acetate: A.tex, lastTest: A.test, recommended: recommend() }) });
-    if (!r.ok) throw new Error(r.status); msg.textContent = 'Sent. Check your inbox in a few minutes.'; say('Your plan is in the post. See you at the bench.'); Stage.joy();
+    if (!r.ok) throw new Error(r.status); msg.textContent = 'Sent. Check your inbox in a few minutes.'; say('Your plan is in the post. See you at the bench.');
   } catch (x) { btn.disabled = false; msg.textContent = 'That did not send. Please try again, or call us on 02 8385 4996.'; }
 }
 
