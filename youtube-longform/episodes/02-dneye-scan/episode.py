@@ -39,7 +39,7 @@ P={
 '16':[('d03',C,(.48,.48,1.04),None)],
 '17':[('k22',C,(.45,.48,1.08),None)],
 '18':[('d18',C,(.5,.52,1.08),None)],
-'19':[('end_shop',(.5,.5,1.06),C,None)]}
+'19':[('end_street',(.5,.5,1.06),C,None)]}
 LABEL={
 '03':('side','WHY DO LIGHTS\nHAVE HALOS\nAT NIGHT?',''),
 '05':('topr','HIGHER-ORDER\nABERRATIONS','Small, irregular focusing errors'),

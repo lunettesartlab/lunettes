@@ -33,7 +33,7 @@ P={
 '13':[('v03',(.46,.52,1.05),C,None)],
 '14':[('v12',C,(.42,.44,1.04),None)],
 '15':[('v01',(.55,.45,1.08),C,None)],
-'16':[('end_shop',(.5,.5,1.06),C,None)]}
+'16':[('end_street',(.5,.5,1.06),C,None)]}
 LABEL={
 '03':('side','WHAT YOUR\nPRESCRIPTION\nDOES NOT SAY',''),
 '06':('box','WHEN IT DOES NOT MATCH','Wavy sides, narrow screen, lifted chin'),
