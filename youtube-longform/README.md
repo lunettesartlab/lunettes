@@ -8,7 +8,7 @@
 - 그림 만들기: Higgsfield `gpt_image_2_6`, 16:9, 2k, high. `style.jpg`(그림체)와 `glasses.jpg`(안경 기준 그림) 두 장을 참고 그림으로 넣는다. 같은 그림을 세로 쇼츠에도 쓴다.
 - 목소리: Higgsfield `elevenlabs_v4`, Callum(`858499d9-fef5-40e1-bc29-b4dc661dc283`), stability 0.6. 모든 편에서 같게 한다.
   문장 앞에 `[relaxed, warm, unhurried, soft Australian accent]`, 쉬는 곳에 `[pause]`를 넣는다. 한 번에 8개까지만 돌아간다.
-- 음악: 가사 없는 잔잔한 피아노와 기타를 아주 작게 깐다.
+- 음악: 가사 없는 잔잔한 피아노와 기타를 잔잔하게 깐다. 목소리보다 약 11dB 작게(너무 작으면 음악이 없는 것처럼 들린다).
 - 편집: `episodes/<편>/episode.py`에 문장, 그림, 화면 글자를 적고, `img/`, `mp3/`, `music.mp3`가 있는 작업 폴더에서 `build.sh`를 실행한다. `build.sh python3 still`은 장면 미리보기만 만든다.
 - 쇼츠: `short_episode.py`를 같은 작업 폴더에 두고 소리는 `smp3/`에 넣어 `short.py`를 실행한다. `short.py still`은 미리보기만 만든다.
 - 필요한 것: ffmpeg, Python의 numpy, opencv-python-headless, pillow, soundfile.
