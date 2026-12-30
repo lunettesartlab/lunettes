@@ -1,0 +1,14 @@
+{% layout 'funnel' %}
+<div hidden>
+{% form 'contact', id: 'fyf-contact' %}
+<input type="hidden" name="contact[name]"><input type="hidden" name="contact[email]"><input type="hidden" name="contact[phone]">
+<input type="hidden" name="contact[Recommended service]"><input type="hidden" name="contact[Marketing consent]">
+<textarea name="contact[body]"></textarea>
+{% endform %}
+{% form 'customer', id: 'fyf-news' %}
+<input type="hidden" name="contact[tags]" value="newsletter, fit-check"><input type="hidden" name="contact[email]"><input type="hidden" name="contact[first_name]">
+{% endform %}
+</div>
+<header class="top"><span class="mark">LUNETTES ART LAB</span><small>249 Riley St, Surry Hills</small></header>
+<main id="app" aria-live="polite"></main>
+<script src="{{ 'fyf-recommend.js' | asset_url }}" defer></script>

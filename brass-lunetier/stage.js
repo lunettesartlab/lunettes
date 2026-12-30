@@ -19,5 +19,5 @@ const Stage = (() => {
   }
   const ready = list => list.forEach(n => load(n).catch(() => {}));
 
-  return { CALM, scene, ready, icon: k => url('icon-' + k), swatch: k => url('sheet-' + k) };
+  return { CALM, scene, ready };
 })();
