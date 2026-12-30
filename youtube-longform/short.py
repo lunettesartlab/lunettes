@@ -6,8 +6,8 @@ from short_episode import TITLE,S,END
 os.makedirs('swav',exist_ok=True);sr=48000;F=25;TEMPO=.95;LEAD,TAIL=.2,.35
 W,H,CY,CH=1080,1920,430,1010
 def load(k):
-    subprocess.run(['ffmpeg','-v','error','-y','-i',f'smp3/{k}.mp3','-ac','1','-ar',str(sr),'-af',f'atempo={TEMPO},loudnorm=I=-17:TP=-2:LRA=9','t.wav'],check=True)
-    a,_=sf.read('t.wav',dtype='float32');h=480;e=np.array([np.sqrt((a[i:i+h]**2).mean()) for i in range(0,len(a)-h,h)]);v=np.where(e>.006)[0]
+    subprocess.run(['ffmpeg','-v','error','-y','-i',f'smp3/{k}.mp3','-ac','1','-ar',str(sr),'-af',f'atempo={TEMPO},loudnorm=I=-17:TP=-2:LRA=9','ts.wav'],check=True)
+    a,_=sf.read('ts.wav',dtype='float32');h=480;e=np.array([np.sqrt((a[i:i+h]**2).mean()) for i in range(0,len(a)-h,h)]);v=np.where(e>.006)[0]
     return a[max(0,v[0]*h-2400):v[-1]*h+h+4800]
 A=[load(s[0]) for s in S]
 from render import pf,la,NAVY,CREAM,GOLD,ease
@@ -54,7 +54,7 @@ if __name__=='__main__':
     for a,d in zip(A+[np.zeros(1,np.float32)],D):
         b=np.zeros(round(d/F*sr),np.float32);o=int(LEAD*sr);b[o:o+len(a)]=a[:len(b)-o];N.append(b)
     sf.write('snarr.wav',np.concatenate(N),sr);T=sum(D)/F
-    fc=f"[1]loudnorm=I=-16:TP=-2:LRA=9,aresample=48000,aformat=channel_layouts=stereo[n];[2]loudnorm=I=-24:TP=-6,volume=-12dB,aresample=48000,aformat=channel_layouts=stereo,atrim=0:{T},afade=t=out:st={T-3}:d=3[m];[n][m]amix=inputs=2:normalize=0:duration=first[a]"
+    fc=f"[1]loudnorm=I=-16:TP=-2:LRA=9,aresample=48000,aformat=channel_layouts=stereo[n];[2]loudnorm=I=-24:TP=-6,volume=-4dB,aresample=48000,aformat=channel_layouts=stereo,atrim=0:{T},afade=t=out:st={T-3}:d=3[m];[n][m]amix=inputs=2:normalize=0:duration=first[a]"
     p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i','snarr.wav','-i','music.mp3','-filter_complex',fc,'-map','0:v','-map','[a]','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','short.mp4'],stdin=subprocess.PIPE)
     last=None
     for i,d in enumerate(D):
